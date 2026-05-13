@@ -16,7 +16,7 @@ class CoinSystem
     /**
      * Initialize wallet for new user
      */
-    public function initializeWallet($user_id, $initial_coins = 50)
+    public function initializeWallet($user_id, $initial_coins = 100)
     {
         try {
             // Check if wallet already exists
@@ -101,39 +101,39 @@ class CoinSystem
     /**
      * Deduct coins from user's wallet (for purchases, etc.)
      */
-    public function deductCoins($user_id, $amount, $reason = "Purchase")
-    {
-        try {
-            // Check if user has enough coins
-            $current_balance = $this->getCoinBalance($user_id);
-            if ($current_balance < $amount) {
-                throw new Exception("Insufficient coins. Available: $current_balance, Required: $amount");
-            }
+   public function deductCoins($user_id, $amount, $reason = "Purchase")
+{
+    try {
+        $current_balance = $this->getCoinBalance($user_id);
 
-            // Start transaction
-            $this->conn->begin_transaction();
-
-            // Update wallet
-            $update_stmt = $this->conn->prepare("UPDATE wallet SET coins = coins - ? WHERE user_id = ?");
-            $update_stmt->bind_param("ii", $amount, $user_id);
-
-            if (!$update_stmt->execute()) {
-                throw new Exception("Failed to update wallet");
-            }
-
-            // Log the transaction (negative amount for deduction)
-            $this->addRewardLog($user_id, -$amount, $reason);
-
-            // Commit transaction
-            $this->conn->commit();
-            return true;
-
-        } catch (Exception $e) {
-            $this->conn->rollback();
-            error_log("Coin System Error: " . $e->getMessage());
-            return false;
+        if ($current_balance < $amount) {
+            throw new Exception("Insufficient coins");
         }
+
+        $this->conn->begin_transaction();
+
+        $update_stmt = $this->conn->prepare(
+            "UPDATE wallet SET coins = coins - ? WHERE user_id = ?"
+        );
+        $update_stmt->bind_param("ii", $amount, $user_id);
+
+        if (!$update_stmt->execute()) {
+            throw new Exception("Failed to update wallet");
+        }
+
+        // Log exactly what user used
+        $this->addRewardLog($user_id, -$amount, $reason);
+
+        $this->conn->commit();
+        return true;
+
+    } catch (Exception $e) {
+        $this->conn->rollback();
+        error_log("Coin System Error: " . $e->getMessage());
+        return false;
     }
+}
+
 
     /**
      * Add reward log entry
@@ -212,7 +212,7 @@ class CoinSystem
      */
     public function addWelcomeBonus($user_id)
     {
-        return $this->addCoins($user_id, 50, "Welcome bonus");
+        return $this->addCoins($user_id, 100, "Welcome bonus");
     }
 
     /**
@@ -220,12 +220,45 @@ class CoinSystem
      */
     public function addPurchaseReward($user_id, $order_amount)
     {
-        // Give 1 coin for every 100 rupees spent
-        $coins_earned = floor($order_amount / 100);
+        // Give 1% of purchase amount as coins (₹500 = 5 coins)
+        $coins_earned = floor($order_amount * 0.01);
         if ($coins_earned > 0) {
-            return $this->addCoins($user_id, $coins_earned, "Purchase reward");
+            return $this->addCoins($user_id, $coins_earned, "Purchase reward - 1% cashback");
         }
         return true;
+    }
+
+    /**
+     * Add purchase reward with soft alert notification
+     */
+    public function addPurchaseRewardWithAlert($user_id, $order_amount, $order_id = null)
+    {
+        // Calculate 1% reward
+        $coins_earned = floor($order_amount * 0.01);
+        
+        if ($coins_earned > 0) {
+            // Add coins to wallet
+            $success = $this->addCoins($user_id, $coins_earned, "Purchase reward - Order #" . ($order_id ?? 'N/A'));
+            
+            if ($success) {
+                // Set session variables for purchase alert
+                $_SESSION['purchase_coin_alert'] = true;
+                $_SESSION['purchase_coins_earned'] = $coins_earned;
+                $_SESSION['purchase_amount'] = $order_amount;
+                
+                return [
+                    'success' => true,
+                    'coins_earned' => $coins_earned,
+                    'message' => "Congratulations! You earned {$coins_earned} coins (1% of ₹{$order_amount})"
+                ];
+            }
+        }
+        
+        return [
+            'success' => false,
+            'coins_earned' => 0,
+            'message' => 'No coins earned for this purchase'
+        ];
     }
 
     /**
@@ -235,8 +268,94 @@ class CoinSystem
     {
         // Give 25 coins to referrer
         $this->addCoins($referrer_id, 25, "Referral bonus");
-        // Give 50 coins to new user
-        $this->addCoins($referred_id, 50, "Referral bonus");
+        // Give 100 coins to new user
+        $this->addCoins($referred_id, 100 , "Referral bonus");
+    }
+
+    /**
+     * Process referral purchase rewards
+     */
+    public function processReferralPurchase($referrer_id, $referee_id, $order_amount, $order_id, $product_id)
+    {
+        try {
+            // Calculate coins: 2% for referrer, 1% for referee
+            $referrer_coins = floor($order_amount * 0.02);
+            $referee_coins = floor($order_amount * 0.01);
+            
+            // Add coins to both users
+            $referrer_success = $this->addCoins($referrer_id, $referrer_coins, "Referral reward - Order #$order_id");
+            $referee_success = $this->addCoins($referee_id, $referee_coins, "Referral purchase bonus - Order #$order_id");
+            
+            if ($referrer_success && $referee_success) {
+                // Insert referral record
+                $stmt = $this->conn->prepare("INSERT INTO referrals (referrer_id, referee_id, product_id, order_id, referrer_coins, referee_coins, order_amount, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'rewarded')");
+                $stmt->bind_param("iiisiiD", $referrer_id, $referee_id, $product_id, $order_id, $referrer_coins, $referee_coins, $order_amount);
+                $stmt->execute();
+                
+                // Set session variables for alerts
+                $_SESSION['referral_reward_alert'] = true;
+                $_SESSION['referrer_coins'] = $referrer_coins;
+                $_SESSION['referee_coins'] = $referee_coins;
+                $_SESSION['referral_order_amount'] = $order_amount;
+                
+                return [
+                    'success' => true,
+                    'referrer_coins' => $referrer_coins,
+                    'referee_coins' => $referee_coins,
+                    'message' => "Referral rewards processed successfully"
+                ];
+            }
+            
+            return ['success' => false, 'message' => 'Failed to add coins'];
+            
+        } catch (Exception $e) {
+            error_log("Referral System Error: " . $e->getMessage());
+            return ['success' => false, 'message' => 'System error occurred'];
+        }
+    }
+
+    /**
+     * Get user's referral code
+     */
+    public function getUserReferralCode($user_id)
+    {
+        try {
+            $stmt = $this->conn->prepare("SELECT referral_code FROM signup WHERE id = ?");
+            $stmt->bind_param("i", $user_id);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            
+            if ($result->num_rows > 0) {
+                $row = $result->fetch_assoc();
+                return $row['referral_code'];
+            }
+            return null;
+        } catch (Exception $e) {
+            error_log("Coin System Error: " . $e->getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Get referrer ID by referral code
+     */
+    public function getReferrerByCode($referral_code)
+    {
+        try {
+            $stmt = $this->conn->prepare("SELECT id FROM signup WHERE referral_code = ?");
+            $stmt->bind_param("s", $referral_code);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            
+            if ($result->num_rows > 0) {
+                $row = $result->fetch_assoc();
+                return $row['id'];
+            }
+            return null;
+        } catch (Exception $e) {
+            error_log("Coin System Error: " . $e->getMessage());
+            return null;
+        }
     }
 
     /**

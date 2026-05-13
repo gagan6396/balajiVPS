@@ -28,10 +28,12 @@
 
 .shopSection{
     background-color: white;
+    padding: 0px 30px;
+    
 }
 .left-column-block h1 {
-    font-size: 18px !important;
-    line-height: 55px !important;
+    font-size: 18px;
+    line-height: 55px;
 }
 .content-box ul li {
     padding: 7px 0 !important;
@@ -147,7 +149,20 @@
   
 }
 @media(max-width: 767.98px){
-
+    .DiscoveringImage {
+        padding: 0px 0px;
+        height: 385px;
+    }
+      .AboutUSwrapper {
+        padding: 25px 10px;
+    }
+    .AboutSections {
+    margin-top: 20px !important;
+}
+.aboutHead {
+    font-size: 35px;
+    padding-bottom: 10px;
+}
 }
 @media(max-width: 799.98px){
 
@@ -159,6 +174,13 @@
    
 }
 @media(max-width: 474.98px){
+  .testimonials.section {
+    padding: 30px 0;}
+    .DiscoveringImage {
+        padding: 0px 0px;
+        height: 300px;
+    }
+
 }
 @media(max-width: 412.98px){
    
@@ -170,7 +192,9 @@
    
 }
 @media(max-width: 360.98px){
-
+.shop-heading h2, .blog-heading h2 {
+    font-size: 18px !important;
+}
 }
 
 

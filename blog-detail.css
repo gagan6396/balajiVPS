@@ -2,12 +2,18 @@
 .blog-img {
     width: 100% !important;
     padding: 18px 0px !important;
+    text-align: center;
 }
 
 
 
 
-
+.BlogRecentA{
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color:#845848;
+}
 
 
 
@@ -49,9 +55,12 @@
     
 }
 .blogLi h4{
- font-size: 30px;
+ font-size: 20px;
     font-family: Lato, sans-serif;
-    color: #003974;
+ /*   color: #003974;*/
+ padding-top: 5px;
+ 
+ 
 }
 .blogLi p{
     font-size: 17px;

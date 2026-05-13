@@ -168,7 +168,7 @@ $blogdetails = $blogresult->fetch_assoc();
                                                 </div>
                                                 <div class="blogRecentDiv">
                                                     <p class="blogRecent">
-                                                        <a href="blog-details.php/<?= $blogdetails['slug']; ?>">
+                                                        <a class="BlogRecentA" href="blog-details.php/<?= $blogdetails['slug']; ?>">
                                                          <?= htmlspecialchars($blogdetails['title']); ?>
                                                      </a>
                                                  </p>

@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             VALUES ('$name', '$email', '$mobile', '$message')";
     
     if (mysqli_query($conn, $sql)) {
-        $adminNumber = "6396540283";
+        $adminNumber = "8979892185";
 
         // Format the message
         $whatsappMessage = rawurlencode("New Contact Form Submission:\n\nName: $name\nEmail: $email\nMobile: $mobile\nMessage:\n$message");
@@ -34,7 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Balaji Contact</title>
+  <link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
+  <title>Balaji Furniture</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Bootstrap CSS CDN -->
@@ -67,17 +68,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .contactForm{
         font-size: 25px;
     }
-    .contactFormInput{
+   .contactFormInput{
         padding-bottom: 20px !important;
         border: 1px solid #000000 !important;
     border-radius: 5px !important;
-    background: #575757 !important;
+    background: #92d595ff !important;
     -webkit-background-clip: text !important;
     font-size: 20px !important;
     font-weight: 500 !important;
+    /*color:#fff !important;*/
 
-    }
 
+}
     .contactus:hover {
         transform: translateY(-5px);
     }
@@ -101,12 +103,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         background-color: #e393a7;
     }
      .contactButton{
-      background-color: #845848 !important;
+     background-color: #8fd3bf !important;
         border: none !important;
         transition: background-color 0.3s ease !important;
      }
      .contactButton:hover{
-      background-color: #e393a7 !important;
+     background-color: #25d366 !important;
      }
     .contact-info svg {
         transition: transform 0.3s ease;
@@ -124,6 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .contact-info p {
         color: #333;
         font-size: 18px;
+        font-weight: 500;
     }
     .contact-info p a{
       color: #333;
@@ -137,25 +140,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         border-radius: 10px;
     }
 
-    @media (max-width: 768px) {
-        .contactus {
-            padding: 30px 20px;
-            margin-top: 40px;
-        }
-
-        .contact-info {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-    }
     .image-wrapper {
-  position: relative;
-  display: inline-block;
-  width: 100%;
+      position: relative;
+       display: inline-block;
+        width: 100%;
 }
 .AboutwrapperImage {
   width: 100%;
-  height: 40vh;
   display: block;
 }
 .aboutUs-Heading {
@@ -188,7 +179,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 .contactWhatsup{
   font-size:20px !important;
+  color: #fff !important;
 }
+.contactWhatsup i {
+  color: #fff;         /* make icon white */
+  margin-right: 8px;   /* space between icon and text */
+  font-size: 23px;   /* optional: adjust icon size */
+}
+
+
 /* *************************media query*************************** */
 /* RESPONSIVE-----BLOG-DETAILS------PAGE */
   @media (min-width: 1921px) and (max-width: 2561px) {
@@ -251,6 +250,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   font-size:30px;
 }
 }
+ @media (max-width: 768px) {
+        .contactus {
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    }
 @media(max-width: 767.98px){
  .contactInformation {
     padding-left: 10px;
@@ -290,6 +300,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    
 }
 @media(max-width: 360.98px){
+      .contactus{
+        padding: 20px !important;
+        margin-top: 25px;
+      }
+      .contactus h2 {
+       font-size: 20px !important;
+      }
+      .ContactName{
+       font-size: 15px !important;
+      }
+      .contactFormInput {
+    padding-bottom: 10px !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+}
+    .contactWhatsup {
+        font-size: 18px !important;
+        padding: 10px 0px !important;
+    }
+    .contactusHeading {
+        font-size: 20px !important;
+    }
+    .contact-info p {
+        font-size: 15px;
+        font-weight: 450;
+    }
+    .contact-info p a {
+    font-size: 15px;
+    }
+    .image-wrapper {
+    /* position: relative; */
+    /* display: inline-block; */
+    width: 100%;
+    margin-top: 66px;
+}
 
 }
 
@@ -297,43 +342,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
   <?php include 'header.php'; ?>
-	<section class="AboutSection">
-        <div class="image-wrapper">
-            <img src="img\balaji\f29223411f5783a2e17276e9da95c140.jpg" class="AboutwrapperImage" />
-            <h1 class="aboutUs-Heading">"Happy Universal"</br>Where Style Meets Smiles!</h1>        </div>
+	<section>
+             <div class="image-wrapper">
+  <!-- Desktop / Laptop Image -->
+  <img src="img\banner\contact-us.jpg" 
+       class="AboutwrapperImage d-none d-md-block" 
+       alt="About Us Desktop">
+
+  <!-- Mobile Image -->
+  <img src="img\mobile-screen-banner\contact us .jpg" 
+       class="AboutwrapperImage d-block d-md-none" 
+       alt="About Us Mobile">
+</div>
     </section>
 
 <section>
   <div class="container-fluid px-4">
     <div class="row">
       <!-- Contact Form -->
-      <div class="col-md-6" data-aos="fade-up">
+      <div class="col-md-6 col-12" data-aos="fade-up">
         <div class="contactus contactUsPage">
-          <h2 class="text-center mb-4">Contact Form</h2>
-          <form method="POST">
+          <h2 class="text-center mb-4">HOW CAN I HELP YOU&nbsp;?</h2>
+          <form method="POST" Id="contactForm">
             <div class="mb-3">
-              <label for="name" class="form-label contactForm">Name</label>
+              <label for="name" class="form-label fw-bold ContactName contactForm">Name</label>
               <input type="text" name="name" class="form-control contactFormInput" required>
             </div>
             <div class="mb-3">
-              <label for="email" class="form-label contactForm">Email</label>
+              <label for="email" class="form-label ContactName contactForm fw-bold">Email</label>
               <input type="email" name="email" class="form-control contactFormInput" required>
             </div>
             <div class="mb-3">
-              <label for="mobile" class="form-label contactForm">Mobile</label>
+              <label for="mobile" class="form-label ContactName contactForm fw-bold">Mobile</label>
               <input type="text" name="mobile" class="form-control contactFormInput" required>
             </div>
             <div class="mb-3">
-              <label for="message" class="form-label contactForm">Message</label>
+              <label for="message" class="form-label ContactName contactForm fw-bold">Message</label>
               <textarea name="message" class="form-control contactFormInput" rows="6" required></textarea>
             </div>
-            <button type="submit" class="btn contactButton w-100 contactWhatsup" >Send via WhatsApp</button>
+            <button type="submit" class="btn contactButton w-100 contactWhatsup">
+             <i class="bi bi-whatsapp"></i> Send via WhatsApp
+            </button>
           </form>
         </div>
       </div>
 
       <!-- Contact Info & Map -->
-      <div class="col-md-6" data-aos="fade-left">
+      <div class="col-md-6 col-12" data-aos="fade-left">
         <div class="contactus contact-info">
             <h1 class="contactusHeading">INFORMATION</h1>
           <div class="contactInfo">
@@ -388,7 +443,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                       </svg>
             <div class="contactInformation">
               <h2>Address</h2>
-              <p>Jay Shri Balaji Foam & Furniture,<br>
+              <p>Balaji  Furniture,<br>
                  Opposite Mall Of Dehradun,<br>
                   Near Miyawala Underpass,
                   <br>
@@ -494,7 +549,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </svg>
               <div class="contactInformation">
               <h2>Email</h2>
-              <p><a href="">Decorwithbalaji@gmail.com</a></p>
+              <p><a href="">decorwithbalaji@gmail.com</a></p>
               </div>
             </div>
             </div>
@@ -529,10 +584,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   });
 </script>
 <script>
-document.querySelector('form').addEventListener('submit', function(e) {
+document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault(); // Stop default form submission
 
-  const form = e.target;
+ const form = document.getElementById('contactForm');
   const formData = new FormData(form);
 
   fetch(form.action || window.location.href, {

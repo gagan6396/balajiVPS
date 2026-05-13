@@ -24,10 +24,10 @@ $totalPages = ceil($totalProducts / $limit);
  <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Balaji Blog</title>
+        <title>Balaji Furniture</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="img/favicon.ico" type="image/x-icon" rel="shortcut icon">
+		<link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
         <!-- Place favicon.ico in the root directory -->
 		<!-- google font -->
 		<link href='https://fonts.googleapis.com/css?family=Lato:400,100,300,700,900' rel='stylesheet' type='text/css'>
@@ -65,14 +65,15 @@ $totalPages = ceil($totalProducts / $limit);
     display: inline-block !important;
     position: relative !important;
     z-index: 0 !important;
-    padding: 10px 15px !important;
+    padding: 8px 10px !important;
     text-decoration: none;
-    background: #845848 ! important;
+    background: #c1a283 ! important;
     color: white !important;
     overflow: hidden !important;
     cursor: pointer !important;
     text-transform: uppercase !important;
     border-radius: 5px !important;
+    font-size: 14px;
 }
 		</style>
     </head>
@@ -83,11 +84,7 @@ $totalPages = ceil($totalProducts / $limit);
 		<!-- blog-area-start -->
 		 <section class="AboutSection">
   <div class="image-wrapper">
-    <img src="img\balaji\f29223411f5783a2e17276e9da95c140.jpg" class="AboutwrapperImage" />
-    <h1 class="aboutUs-Heading">BLOG</h1>
-    <div class="AboutDivWrapper">
-    <a class="AboutHome" href="index.php">HOME</a> &nbsp /  &nbsp <a class="AboutHome" href="#">BLOG</a>
-    </div>
+   <img src="img\banner\blog banner (1).jpg" class="AboutwrapperImage" />
   </div>
 </section>
 		<div class="shop-2-area">
@@ -179,65 +176,80 @@ $totalPages = ceil($totalProducts / $limit);
 		</div>
 		<!-- blog-area-end -->
 		<!-- brand-area-start -->
-		<div class="brand-area">
-			<div class="container owl-carousel-space">
-				<div class="row">
-					<div class="brands">
-						<div class="brand-carousel">
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/1.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/2.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/3.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/4.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/5.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/6.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="single-brand">
-									<a href="#">
-										<img src="img/brand/7.jpg" alt="" />
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+		<!--<div class="brand-area">-->
+		<!--	<div class="container owl-carousel-space">-->
+		<!--		<div class="row">-->
+		<!--			<div class="brands">-->
+		<!--				<div class="brand-carousel">-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/1.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/2.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/3.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/4.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/5.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/6.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--					<div class="col-md-12">-->
+		<!--						<div class="single-brand">-->
+		<!--							<a href="#">-->
+		<!--								<img src="img/brand/7.jpg" alt="" />-->
+		<!--							</a>-->
+		<!--						</div>-->
+		<!--					</div>-->
+		<!--				</div>-->
+		<!--			</div>-->
+		<!--		</div>-->
+		<!--	</div>-->
+		<!--</div>-->
+		<div class="">
+            <div class="aboutSection">
+               <div class="single-brands"><img src="img/brand/highway logo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/sharda logo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/wave.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/amul logo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/atleo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <!-- <div class="single-brands"><img src="img/brand/highway logo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/sharda logo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/wave.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/amul logo.png" class="d-block w-100" alt="..." height="20"/></div>
+               <div class="single-brands"><img src="img/brand/atleo.png" class="d-block w-100" alt="..." height="20"/></div> -->
+                
+            </div>
+        </div>
 		<!-- brand-area-end -->
 		<!-- footer-start -->
 		<?php include "footer.php"; ?>

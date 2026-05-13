@@ -11,6 +11,7 @@ require_once 'includes/session_timeout.php';
 	<meta http-equiv="x-ua-compatible" content="ie=edge">
 	<title>Balaji | Terms and Conditions</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
 
 	<!-- Bootstrap 5 CSS -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -157,6 +158,22 @@ require_once 'includes/session_timeout.php';
 				<h2>Changes to These Terms and Conditions</h2> 
 				<p>We reserve the right, at Our sole discretion, to modify or replace these Terms at any time. If a revision is material We will make reasonable efforts to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at Our sole discretion.</p> 
 				<p>By continuing to access or use Our Service after those revisions become effective, You agree to be bound by the revised terms. If You do not agree to the new terms, in whole or in part, please stop using the website and the Service.</p> 
+				<h2>Delivery Type</h2>
+<p>We provide digital services. No physical products are shipped.</p>
+
+<h2>Delivery Timeline</h2>
+<p>All services are delivered digitally within 0-7 days of successful payment.</p>
+
+<h2>Shipping Charges</h2>
+<p>No shipping charges apply.</p>
+
+<h2>Service Area</h2>
+<p>Our services are available across India.</p>
+
+<h3>Contact Us</h3>
+<p>Email: decorwithbalaji@gmail.com</p>
+<p>Phone: +91-8979892185</p>
+				
 				<h2>Contact Us</h2> 
 				<p>If you have any questions about these Terms and Conditions, You can contact us:</p> 
 				<ul> 

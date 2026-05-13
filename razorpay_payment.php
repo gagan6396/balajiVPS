@@ -105,7 +105,7 @@ $delete_cart->execute();
             "key": "<?php echo $keyId; ?>",
             "amount": "<?php echo $amount; ?>",
             "currency": "INR",
-            "name": "Your Store Name",
+            "name": "Balaji Furniture",
             "description": "Payment for Order #<?php echo $order_id; ?>",
             "image": "https://your-store-logo.png",
             "order_id": "<?php echo $razorpayOrderId; ?>",

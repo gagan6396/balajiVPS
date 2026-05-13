@@ -1,0 +1,396 @@
+/* Reset */
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+} */
+
+/* Body background and layout */
+/* body {
+    height: 100vh;
+    background: linear-gradient(135deg, #989099); 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+} */
+.forgetLogin{
+        color: #363636;
+    text-align: center;
+    font-size: 18px;
+    padding: 20px;
+}
+.LoginPageSection{
+    background: beige;
+}
+.LoginImage{
+    height: 180px;
+    text-align: center;
+    align-items: center;
+}
+/* Signup container */
+/* .signup-container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+} */
+ .loginUniversal {
+    text-align: center;
+    font-family: Lato, sans-serif;
+    color: #845848;
+    /* height: 100%; */
+    /* padding-top: 65px; */
+    padding-bottom: 300px;
+}
+.signup-container {
+   background-color: #ffffff;
+    padding: 177px 40px;
+    border-radius: 0% 94% 0% 0%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    height: auto;
+    margin-top: 95px;
+}
+/* Tabs */
+.tab-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.tab-buttons button {
+    flex: 1;
+    padding: 20px;
+    background-color: #f5f6f2;
+    border: none;
+    border-bottom: 10px solid transparent;
+    font-size: 21px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    color: #845848;
+    margin: 0px 10px;
+    box-shadow: 0px 10px 10px rgba(3, 4, 28, 0.06);
+}
+
+.tab-buttons button.active {
+    background-color: #f5f6f2;
+    color: #845848;
+    border-bottom: 10px solid #c3aaa1;
+    font-weight: bold;
+}
+
+/* Forms */
+.signup-form {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.signup-form.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+    padding: 10px 0px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px !important;
+    font-weight: 500 !important;
+    color: #333 !important;
+    font-size: 25px;
+    padding-bottom: 5px;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 15px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border 0.3s;
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #007BFF;
+    outline: none;
+}
+
+/* Submit Button */
+input[type="submit"] {
+   background-color: #845848;
+    color: #fff;
+    padding: 25px;
+    font-size: 25px;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 24px;
+}
+
+input[type="submit"]:hover {
+    background-color: #c3aaa1;
+}
+.signup-form .LoginAccount p{
+    text-align: center ;
+    padding-top: 20px;
+    font-size: 18px;
+}
+.LoginImg{
+    margin-top: 95px !important;
+    border-radius: 10px !important;
+}
+/* Fade in effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE-----BLOG-DETAILS------PAGE */
+  @media (min-width: 1921px) and (max-width: 2561px) {
+}
+
+@media (min-width: 1536px) and (max-width: 1920px) {
+}
+ 
+@media (max-width: 1318.98px) {
+    .tab-buttons button {
+    font-size: 18px;
+    padding: 10px;
+    margin: 0px 5px;
+    }
+    input[type="submit"] {
+        font-size: 18px;
+    padding: 20px;
+    margin-top: 0px;
+    }
+  }
+
+  @media (max-width: 1169.98px) {
+    .container{
+        width: 97% !important;
+    }
+    .LoginImage {
+    height: 160px;
+    }
+    .signup-container {
+    padding: 99px 40px;
+    }
+
+
+  }
+  @media (max-width: 1055.98px) {
+        .signup-container {
+        padding: 99px 27px 20px;
+        
+    }
+     /* .LoginImg {
+    height: 138vh !important;
+} */
+.LoginImg {
+    height: 60h !important;
+}
+  }
+ 
+
+ 
+ @media (max-width: 991.98px) {
+ .signup-container {
+        margin-top: 72px;
+    }
+}
+  @media (max-width: 931.98px) {
+  .label{
+    font-size: 22px !important;
+  }
+}
+  @media(max-width: 912.98px){
+     /* .LoginImg {
+    height: 60vh !important;
+} */
+  .LoginImg {
+    height: 100vh !important;
+}
+label {
+    font-size: 20px;
+    padding-bottom: 0px;
+}
+  }
+  
+
+@media(max-width: 820.98px){
+.tab-buttons button {
+    padding: 5px;
+}
+.LoginImg{
+    height: auto !important;
+}
+    .signup-container {
+        padding: 99px 15px 20px;
+    }
+    .LoginImg {
+    margin-top: 60px !important;
+    }
+}
+@media(max-width: 799.98px){
+    .signup-container {
+        padding: 70px 10px 20px;
+        border-radius: 0% 80% 0% 0%;
+    }
+        .LoginImage {
+        height: 150px;
+    }
+  .tab-buttons button {
+        padding: 5px;
+        margin: 10px 3px;
+    }
+}
+@media(max-width: 783.98px){
+    .LoginImg {
+    height: 83vh !important;
+}
+}
+@media(max-width: 767.98px){
+    .container{
+        width: 80% !important;
+    }
+        .tab-buttons button {
+        padding: 15px;
+    }
+        .signup-container {
+        padding: 70px 25px 20px;
+        border-radius: 0px;
+        
+    }
+     .image-column{
+        display: none !important;
+    }
+}
+@media(max-width: 567.98px){
+.tab-buttons button {
+        padding: 10px;
+    }
+}
+@media(max-width: 538.98px){
+    .signup-container {
+        padding: 70px 18px 20px;
+    }
+}
+@media(max-width: 474.98px){
+    .tab-buttons button {
+        padding: 10px;
+        margin-left: 25px;
+    }
+}
+@media(max-width: 441.98px){
+    .container {
+        width: 100% !important;
+    }
+    .signup-container {
+        padding: 20px 18px 0px;
+    }
+       .signup-container {
+        margin-top: 32px;
+        margin-bottom: 30px;
+    }
+    .tab-buttons button {
+        padding: 7px 10px;
+        margin-left: 12px;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border 0.3s;
+    font-size: 15px;
+    margin-top: 5px;
+}
+input[type="submit"] {
+        font-size: 16px;
+        padding: 13px;
+        margin-top: 0px;
+    }
+}
+@media(max-width: 412.98px){
+    .LoginImage {
+        height: 120px;
+    }
+    .container {
+        width: 96% !important;
+    }
+}
+@media(max-width: 360.98px){
+.signup-container {
+        padding: 10px 10px 10px;
+        margin-top: 37px;
+    }
+    .tab-buttons button.active {
+    border-bottom: 8px solid #c3aaa1;
+    font-size: 15px;
+}
+    .tab-buttons button {
+        padding: 8px;
+        font-size: 15px;
+    }
+
+    label {
+    font-size: 15px;
+}
+.tab-buttons {
+    margin-bottom: 10px;
+}
+.form-group {
+    margin-bottom: 10px;
+    padding: 5px 0px;
+}
+input[type="text"], input[type="email"], input[type="password"] {
+    padding: 10px 5px;
+    font-size: 15px;
+}
+    input[type="submit"] {
+        font-size: 15px;
+        padding: 10px;
+        margin-top: 0px;
+    }
+    .signup-form .LoginAccount p {
+    padding-top: 10px;
+    font-size: 12px;
+}
+    .container {
+        width: 95% !important;
+    }
+}
+/*****SKIP BUTTON*/
+.back-home-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: transparent;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    background: #000;
+    color: #fff;
+}

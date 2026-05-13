@@ -15,7 +15,12 @@
     align-items: flex-start;
     padding: 50px 20px;
 } */
-
+.forgetLogin{
+        color: #363636;
+    text-align: center;
+    font-size: 18px;
+    padding: 20px;
+}
 .LoginPageSection{
     background: beige;
 }
@@ -98,7 +103,7 @@
 label {
     display: block;
     margin-bottom: 5px !important;
-    font-weight: 350 !important;
+    font-weight: 500 !important;
     color: #333 !important;
     font-size: 25px;
     padding-bottom: 5px;
@@ -107,10 +112,12 @@ input[type="text"],
 input[type="email"],
 input[type="password"] {
     width: 100%;
-    padding: 15px 12px;
+    padding: 15px 15px;
     border: 1px solid #ccc;
     border-radius: 6px;
     transition: border 0.3s;
+    font-size: 18px;
+    margin-top: 5px;
 }
 
 input[type="text"]:focus,
@@ -223,6 +230,10 @@ input[type="submit"]:hover {
   .LoginImg {
     height: 100vh !important;
 }
+label {
+    font-size: 20px;
+    padding-bottom: 0px;
+}
   }
   
 
@@ -285,12 +296,101 @@ input[type="submit"]:hover {
     }
 }
 @media(max-width: 474.98px){
+    .tab-buttons button {
+        padding: 10px;
+        margin-left: 25px;
+    }
+}
+@media(max-width: 441.98px){
+    .container {
+        width: 100% !important;
+    }
+    .signup-container {
+        padding: 20px 18px 0px;
+    }
+       .signup-container {
+        margin-top: 32px;
+        margin-bottom: 30px;
+    }
+    .tab-buttons button {
+        padding: 7px 10px;
+        margin-left: 12px;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border 0.3s;
+    font-size: 15px;
+    margin-top: 5px;
+}
+input[type="submit"] {
+        font-size: 16px;
+        padding: 13px;
+        margin-top: 0px;
+    }
 }
 @media(max-width: 412.98px){
     .LoginImage {
         height: 120px;
     }
+    .container {
+        width: 96% !important;
+    }
 }
 @media(max-width: 360.98px){
+.signup-container {
+        padding: 10px 10px 10px;
+        margin-top: 37px;
+    }
+    .tab-buttons button.active {
+    border-bottom: 8px solid #c3aaa1;
+    font-size: 15px;
+}
+    .tab-buttons button {
+        padding: 8px;
+        font-size: 15px;
+    }
 
+    label {
+    font-size: 15px;
+}
+.tab-buttons {
+    margin-bottom: 10px;
+}
+.form-group {
+    margin-bottom: 10px;
+    padding: 5px 0px;
+}
+input[type="text"], input[type="email"], input[type="password"] {
+    padding: 10px 5px;
+    font-size: 15px;
+}
+    input[type="submit"] {
+        font-size: 15px;
+        padding: 10px;
+        margin-top: 0px;
+    }
+    .signup-form .LoginAccount p {
+    padding-top: 10px;
+    font-size: 12px;
+}
+    .container {
+        width: 95% !important;
+    }
+}
+/*****SKIP BUTTON*/
+.back-home-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: transparent;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    background: #000;
+    color: #fff;
 }

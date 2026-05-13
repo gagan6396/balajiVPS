@@ -1,3 +1,4 @@
+
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -35,7 +36,17 @@ function getProductsByTag($conn, $tag)
     // No quotes here, plain text match
     $searchTerm = '%' . $tag . '%';
 
-    $sql_tag = "SELECT * FROM products WHERE tags LIKE ? ORDER BY created_at DESC LIMIT 8";
+    $sql_tag = "SELECT p.* FROM products p 
+                LEFT JOIN categories c ON p.category = c.category_name 
+                WHERE p.tags LIKE ? 
+                ORDER BY 
+                    CASE 
+                        WHEN c.Main_Category_name = 'Office' THEN 1
+                        WHEN c.Main_Category_name = 'Plastic' THEN 2
+                        ELSE 3
+                    END,
+                    p.created_at DESC 
+         LIMIT 8";
     $stmt_tag = $conn->prepare($sql_tag);
     $stmt_tag->bind_param("s", $searchTerm);
     $stmt_tag->execute();
@@ -51,9 +62,83 @@ function getProductsByTag($conn, $tag)
 
 
 // Get products for each category
-$newArrivalProducts = getProductsByTag($conn, "NEW ARRIVAL");
-$onsaleProducts = getProductsByTag($conn, "ONSALE");
-$bestsellerProducts = getProductsByTag($conn, "BESTSELLER");
+// Function to get products with custom ordering for New Arrivals (Office Chair first, Plastic Chair second)
+function getNewArrivalProducts($conn)
+{
+    $searchTerm = '%NEW ARRIVAL%';
+    
+    $sql = "SELECT p.* FROM products p 
+            LEFT JOIN categories c ON p.category = c.category_name 
+            WHERE p.tags LIKE ? 
+            ORDER BY 
+                CASE 
+                    WHEN c.Main_Category_name = 'Office' THEN 1
+                    WHEN c.Main_Category_name = 'Plastic' THEN 2
+                    ELSE 3
+                END,
+                p.created_at DESC 
+            LIMIT 8";
+    
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $searchTerm);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+// Function to get products with custom ordering for Monthly Exclusive (Plastic Chair first, Office Chair second)
+function getMonthlyExclusiveProducts($conn)
+{
+    $searchTerm = '%ONSALE%';
+    
+    $sql = "SELECT * FROM products WHERE tags LIKE ? 
+            ORDER BY 
+                CASE 
+                    WHEN LOWER(product_name) LIKE '%plastic chair%' THEN 2
+                    WHEN LOWER(product_name) LIKE '%office chair%' THEN 1
+                    ELSE 3
+                END,
+                created_at DESC 
+            LIMIT 8";
+    
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $searchTerm);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+
+// Function to get products with custom ordering for Best Seller (Office Chair first, Plastic Chair second)
+function getBestSellerProducts($conn)
+{
+    $searchTerm = '%BESTSELLER%';
+    
+    $sql = "SELECT * FROM products WHERE tags LIKE ? 
+            ORDER BY 
+                CASE 
+                    WHEN LOWER(product_name) LIKE '%office chair%' THEN 1
+                    WHEN LOWER(product_name) LIKE '%plastic chair%' THEN 2
+                    ELSE 3
+                END,
+                created_at DESC 
+            LIMIT 8";
+    
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $searchTerm);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+
+// Get products for each category with custom ordering
+$newArrivalProducts = getNewArrivalProducts($conn);
+$onsaleProducts = getMonthlyExclusiveProducts($conn);
+$bestsellerProducts = getBestSellerProducts($conn);
 $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
 
 ?>
@@ -64,10 +149,10 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Home Balaji</title>
+    <title>Balaji Furniture</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="img/favicon.ico" type="image/x-icon" rel="shortcut icon">
+    <link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
     <!-- Place favicon.ico in the root directory -->
     <!-- google font -->
     <link href='https://fonts.googleapis.com/css?family=Lato:400,100,300,700,900' rel='stylesheet' type='text/css'>
@@ -101,7 +186,15 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
 
+
     <style>
+        html{
+            scroll-behavior: smooth;
+        }
+        
+        *{
+            scroll-behavior: smooth;
+        }
         /* .single-brand{
         margin-right:30px;
     } */
@@ -164,18 +257,18 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             transform: translateY(-5px);
         }
 
-        .product-img {
-            position: relative;
-            overflow: hidden;
-            height: 250px;
-        }
+        /*.product-img {*/
+        /*    position: relative;*/
+        /*    overflow: hidden;*/
+        /*    height: 250px;*/
+        /*}*/
 
-        .product-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
+        /*.product-img img {*/
+        /*    width: 100%;*/
+        /*    height: 100%;*/
+        /*    object-fit: cover;*/
+        /*    transition: transform 0.3s ease;*/
+        /*}*/
 
         .single-product:hover .product-img img {
             transform: scale(1.05);
@@ -201,9 +294,7 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             background: #f06548;
         }
 
-        .product-content {
-            padding: 20px;
-        }
+       
 
         .product-name {
             font-size: 16px;
@@ -287,6 +378,7 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             color: #495057;
             border-radius: 50%;
             transition: all 0.3s ease;
+            padding: 10%;
         }
 
         .product-action ul li a:hover {
@@ -325,46 +417,84 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             text-decoration: none;
             font-size: 15px;
         }
+/* ===== INCREASE MODAL SIZE ===== */
+#underConstructionModal .modal-dialog {
+  max-width: 900px;   /* 👈 modal width (desktop) */
+  width: 95%;
+}
 
+/* Tablet */
+@media (max-width: 992px) {
+  #underConstructionModal .modal-dialog {
+    max-width: 700px;
+  }
+}
 
-        /* Reel container */
-        .product-img {
-            position: relative;
-            overflow: hidden;
-            border-radius: 10px;
-            height: 100%;
+/* Mobile */
+@media (max-width: 576px) {
+  #underConstructionModal .modal-dialog {
+    max-width: 95%;
+    margin: 10px auto;
+  }
+}
+
+/* Default button (centered) */
+.product-img .add-to-cart-btn {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+/* Hover effect */
+.product-img:hover .add-to-cart-btn {
+  bottom: 15px;
+  opacity: 1;
+}
+
+/* Left aligned button */
+.product-img.left .add-to-cart-btn {
+  left: 15px;
+  transform: none;
+  width: auto;
+}
+
+/* Right aligned button */
+.product-img.right .add-to-cart-btn {
+  right: 15px;
+  left: auto;
+  transform: none;
+  width: auto;
+}
+
+.video {
+    border-radius: 8px;
+}
+.distributers{
+            padding:60px;
+            background:#fff;
         }
 
-        /* Video - pause by default */
-        .reel-video {
-            width: 100%;
-            height: 100%;
-            /* Full height */
-            /* Force reel-like portrait ratio */
-            object-fit: cover;
-            /* Cover full area */
-            border-radius: 10px;
-            display: block;
+@media (max-width: 576px) {
+  .reels-section .carousel-item .row {
+    margin: 0;
+  }
+  .reels-section .carousel-item .col-6 {
+    padding: 5px;
+  }
+  .reels-section video {
+    border-radius: 8px;
+  }
+}
+
+.distributers{
+            padding:60px;
+            background:#fff;
         }
 
-
-        /* Button hidden initially */
-        .product-img .add-to-cart-btn {
-            position: absolute;
-            bottom: -60px;
-            /* Hidden */
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80%;
-            transition: all 0.3s ease;
-            opacity: 0;
-        }
-
-        /* Show button on hover */
-        .product-img:hover .add-to-cart-btn {
-            bottom: 15px;
-            opacity: 1;
-        }
 
         /* Button style */
         .add-to-cart-btn a {
@@ -419,6 +549,68 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                 border-color: transparent;
             }
         }
+
+        .product-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            transition: opacity 0.4s ease-in-out;
+            display: block;
+        }
+
+        .product-img .secondary-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            /* hidden by default */
+        }
+
+        .product-img:hover .primary-img {
+            opacity: 0;
+        }
+
+        .product-img:hover .secondary-img {
+            opacity: 1;
+        }
+
+
+        /* Wishlist Heart */
+.wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    font-size: 22px;
+}
+
+.heart i {
+    color: transparent;
+    -webkit-text-stroke: 1.8px black; /* black border */
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.heart:hover i {
+    color: rgba(255, 0, 0, 0.6); /* light red fill */
+    transform: scale(1.2);
+    -webkit-text-stroke: 1.8px red;
+}
+
+.heart.active i {
+    color: red;
+    -webkit-text-stroke: 1.8px red;
+    animation: pop 0.3s forwards;
+}
+
+@keyframes pop {
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
     </style>
 
 
@@ -426,6 +618,7 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
 </head>
 
 <body class="home-4-body">
+    <?php include 'preloader.php'; ?>
     <!--[if lt IE 8]>
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
@@ -435,23 +628,23 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
     <div class="wrapper">
         <?php include 'header.php'; ?>
         <!-- *******Marquee Start ******-->
-    
-<div style= "background: #845848;
+
+        <div style="background: #845848;
     color: #fff;
     font-size: 14px;
     padding: 6px 0;
     text-align: center;
-    margin-top:40px;">
-  
-  <marquee behavior="scroll" direction="left" scrollamount="5">
-    100% MONEY BACK GUARANTEE &nbsp; | &nbsp; FREE SHIPPING ON ORDER OVER ₹3000 &nbsp; | &nbsp; ONLINE SUPPORT 24/7
-  </marquee>
-</div>
-<!-- Marquee End -->
+    margin-top:39px;">
 
-         <!-- ********Marquee End*********** -->
+            <marquee behavior="scroll" direction="left" scrollamount="5">
+              OFFER 50% ON ALL PRODUCTS  COPOUN CODE:-Balaji_ABCD
+            </marquee>
+        </div>
+        <!-- Marquee End -->
 
-         <div class="slider-progress"></div>
+        <!-- ********Marquee End*********** -->
+
+        <!--<div class="slider-progress"></div>-->
         <!-- heade incr-end -->
 
         <!-- 🔹 Slogan Section -->
@@ -460,26 +653,45 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
 
         <!-- slider-start -->
 
-        <div class="slider-container">
-            <div class="slider">
-                <!-- Slider Image -->
-                <div id="mainslider" class="nivoSlider slider-image">
-                    <?php foreach ($slider_banners as $index => $banner): ?>
-                        <img src="./admin/<?php echo htmlspecialchars($banner['image']); ?>" alt="slider"
-                            title="#htmlcaption<?php echo $index + 1; ?>" />
-                    <?php endforeach; ?>
-                </div>
-
-                <?php foreach ($slider_banners as $index => $banner): ?>
-                    <div id="htmlcaption<?php echo $index + 1; ?>"
-                        class="nivo-html-caption slider-caption-<?php echo $index + 1; ?>">
-                        <!-- <div class="slider-progress"></div> -->
-
-
-                    </div>
-                </div>
+        <div class="slider-container d-none d-md-block">
+    <div class="slider">
+        <!-- Slider Image -->
+        <div id="mainslider" class="nivoSlider slider-image">
+            <?php foreach ($slider_banners as $index => $banner): ?>
+                <img src="./admin/<?php echo htmlspecialchars($banner['image']); ?>" alt="slider"
+                    title="#htmlcaption<?php echo $index + 1; ?>" />
             <?php endforeach; ?>
         </div>
+
+        <?php foreach ($slider_banners as $index => $banner): ?>
+            <div id="htmlcaption<?php echo $index + 1; ?>"
+                class="nivo-html-caption slider-caption-<?php echo $index + 1; ?>">
+                <!-- <div class="slider-progress"></div> -->
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+<!--=====slider-end=====-->
+
+<!--=====slider-start (Static for mobile)=====-->
+<div class="slider-container d-block d-md-none">
+    <div class="slider">
+        <!-- Slider Image -->
+        <div id="mainslider2" class="nivoSlider slider-image">
+            <!--<img src="img\mobile-screen-banner\mobile banner home page.jpg" alt="slider" title="#htmlcaption1" />-->
+            <img src="img\mobile-screen-banner\home page.jpg" alt="slider" title="#htmlcaption2" />
+            <img src="img\mobile-screen-banner\Artboard 2 (2).jpg" alt="slider" title="#htmlcaption3" />
+            <img src="img\mobile-screen-banner\Artboard 1 (1).jpg" alt="slider" title="#htmlcaption4" />
+        </div>
+
+        <!-- Captions -->
+        <div id="htmlcaption1" class="nivo-html-caption slider-caption-1"></div>
+        <div id="htmlcaption2" class="nivo-html-caption slider-caption-2"></div>
+        <div id="htmlcaption3" class="nivo-html-caption slider-caption-3"></div>
+        <div id="htmlcaption4" class="nivo-html-caption slider-caption-4"></div>
+    </div>
+</div>
+<!--=====slider-end=====-->
     </div>
 
     <!--=====slider-end=====-->
@@ -493,15 +705,14 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
     <!--===== Categories Section =====-->
     <!--===== Categories Section =====-->
     <section class="home-categories-section py-5">
-        <div class="container">
-            <div class="product-title text-center mb-4" id="deals">
-                <h2><span>Shop by Category</span></h2>
-            </div>
+    <div class="container">
+        <div class="product-title text-center mb-4" id="deals">
+            <h2><span>Shop by Category</span></h2>
+        </div>
 
-            <div class="row justify-content-center">
-                <?php
-                // Get all categories from database
-                $sql = "SELECT * FROM categories  ORDER bY display_order ASC";
+        <div class="row justify-content-center">
+            <?php
+                $sql = "SELECT * FROM categories ORDER BY display_order ASC";
                 $result = mysqli_query($conn, $sql);
 
                 if ($result && mysqli_num_rows($result) > 0) {
@@ -510,31 +721,25 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                         $imageFile = isset($row['category_image']) ? $row['category_image'] : '';
                         $imagePath = 'admin/' . htmlspecialchars($imageFile);
 
-                        // Use placeholder if image doesn't exist
                         if (empty($imageFile) || !file_exists($imagePath)) {
                             $imagePath = 'img/placeholder-category.jpg';
                         }
 
                         echo '
-    <div class="col-lg-3 col-md-3 col-sm-6 col-6 mb-4 text-center">
-        <a href="shop.php?category=' . urlencode($name) . '#product-list" class="category-circle">
-            <div class="circle-img" style="width:250px; height:300px; margin:auto;">
-                <img src="' . $imagePath . '" alt="' . $name . '">
-            </div>
-            <p class="category-name mt-2" style="font-size:18px; font-weight:700; color:#333;">' . $name . '</p>
-        </a>
-    </div>';
-
+                    <div class="col-lg-3 col-md-4 col-sm-4 col-4 mb-4 text-center">
+                        <a href="shop.php?category=' . urlencode($name) . '#product-list" class="category-circle">
+                            <div class="circle-img">
+                                <img src="' . $imagePath . '" alt="' . $name . '">
+                            </div>
+                            <p class="category-name mt-2">' . $name . '</p>
+                        </a>
+                    </div>';
                     }
                 } else {
                     echo '<div class="col-12 text-center"><p>No categories found.</p></div>';
                 }
                 ?>
             </div>
-
-            <!-- <div class="text-center mt-4">
-            <a href="shop.php" class="view-all-btn">View All Categories</a>
-        </div> -->
         </div>
     </section>
     <div class="home-4-special-look">
@@ -579,80 +784,101 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
     </div>
 
     <style>
-        /* Categories Section */
-        .home-categories-section {
-            background-color: #fff;
-        }
+/* Categories Section */
+.home-categories-section {
+    background-color: #fff;
+}
 
-        .category-circle {
-            display: block;
-            text-decoration: none;
-            color: #000;
-            transition: transform 0.2s ease;
-        }
+.category-circle {
+    display: block;
+    text-decoration: none;
+    color: #000;
+    transition: transform 0.2s ease;
+}
 
-        .category-circle:hover {
-            transform: translateY(-5px);
-            text-decoration: none;
-        }
+.category-circle:hover {
+    transform: translateY(-5px);
+    text-decoration: none;
+}
 
-        /* Circle Image */
-        /* Circle Image */
-        .circle-img {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto;
-            border-radius: 50%;
-            background-color: #f8f8f8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            /* makes sure image stays inside circle */
-            transition: box-shadow 0.2s ease;
-        }
+/* Circle Image */
+.circle-img {
+    width: 100%;
+    max-width: 180px;  /* controls max size */
+    aspect-ratio: 1 / 1;  /* keeps it always square */
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
 
-        .circle-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* ensures image fills the circle */
-        }
+.circle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
+.category-circle:hover .circle-img {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
 
-        .category-circle:hover .circle-img {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
+/* Category Name */
+.category-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    color: #333;
+}
 
-        /* Category Name */
-        .category-name {
-            font-size: 14px;
-            font-weight: 500;
-            margin-top: 10px;
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .circle-img {
+        max-width: 140px;
+    }
+    .category-name {
+        font-size: 14px;
+    }
+    .distributers{
+            padding:40px;
+            background:#fff;
         }
+}
 
-        /* View All Button */
-        .view-all-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 12px 24px;
-            background-color: #845848;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
+@media (max-width: 480px) {
+    .circle-img {
+        max-width: 110px;
+    }
+    .category-name {
+        font-size: 13px;
+    }
+}
 
-        .view-all-btn:hover {
-            background-color: #e393a7;
-            color: #fff;
-            text-decoration: none;
-        }
-    </style>
+/* View All Button */
+.view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    background-color: #845848;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.view-all-btn:hover {
+    background-color: #e393a7;
+    color: #fff;
+    text-decoration: none;
+}
+</style>
     <!--=====daily-deals-start=====-->
     <div class="home-4-daily-deals-area py-5">
         <!-- <div class="container">
@@ -729,22 +955,37 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                 </div>
             </div> -->
         <!--=====daily-deals-end=====-->
-       <!-- Authorised Distributors & Dealers Section -->
-<div id="distributers" style="padding:60px 0; background:#fff;">
-    <div class="container">
-        <!-- Section Heading -->
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="fadeInUp animated">
-                    <h1 class="services_h" style="font-size:32px; font-weight:700; margin-bottom:40px;">
-                        Authorised Distributors &amp; Dealers
-                    </h1>
+        <!-- Authorised Distributors & Dealers Section -->
+         <div id="distributers">
+            <div class="container">
+                <style>
+                /* Mobile-only improvements for Licensed and Authorised section */
+                @media (max-width: 768px) {
+                    #distributers .services_h { font-size: 24px !important; margin-bottom: 22px !important; }
+                    /* Hide carousel on mobile; show horizontal strip instead */
+                    #distributers .brand-carousel { display: none !important; }
+                    #distributers .brand-strip-mobile { display:flex !important; gap:16px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:4px 4px 12px; scroll-snap-type:x mandatory; align-items:center; }
+                    #distributers .brand-strip-mobile::-webkit-scrollbar { height: 6px; }
+                    #distributers .brand-strip-mobile::-webkit-scrollbar-thumb { background:#ddd; border-radius:4px; }
+                    #distributers .brand-strip-mobile .brand-item { flex:0 0 auto; width:120px; height:68px; display:flex; align-items:center; justify-content:center; border:1px solid #eee; border-radius:10px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.04); scroll-snap-align:center; }
+                    #distributers .brand-strip-mobile img { max-width: 90%; max-height: 42px; object-fit: contain; }
+                }
+                /* Desktop keeps carousel; hide grid */
+                @media (min-width: 769px) { #distributers .brand-strip-mobile { display: none; } }
+                </style>
+                <!-- Section Heading -->
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <div class="fadeInUp animated">
+                            <h1 class="services_h" style="font-size:32px; font-weight:700; margin-bottom:40px;">
+                                Licenses And Certifications
+                            </h1>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Distributor Images -->
-        <!-- <div class="row text-center">
+                <!-- Distributor Images -->
+                <!-- <div class="row text-center">
             <div class="col-md-4 col-md-offset-2 col-sm-6 col-xs-12 mb-3">
                 <div class="bounceInLeft animated">
                     <img src="img/brand/logo1.webp" alt="Distributor 1" class="img-responsive img-fluid" id="d_img" style="max-width:100%; border-radius:10px;">
@@ -756,36 +997,41 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                 </div>
             </div>
         </div> -->
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="Tests">
-                    <div class="brand-carousel owl-carousel Test">
-                        <div class="single-brand ">
-                            <a href="#"><img src="img/brand/logo1.webp" alt=""></a>
-                        </div>
-                        <div class="single-brand">
-                            <a href="#"><img src="img/brand/logo2.png" alt=""></a>
-                        </div>
-                        <div class="single-brand">
-                            <a href="#"><img src="img/brand/logo3.webp" alt=""></a>
-                        </div>
-                        <div class="single-brand">
-                            <a href="#"><img src="img/brand/logo4.webp" alt=""></a>
-                        </div>
-                        <div class="single-brand">
-                            <a href="#"><img src="img/brand/logo5.webp" alt=""></a>
-                        </div>
-                        <div class="single-brand">
-                            <a href="#"><img src="img/brand/logo6.png" alt=""></a>
-                        </div>
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <div class="Tests">
+                            <div class="brand-carousel owl-carousel Test">
+                                <div class="single-brand ">
+                                    <a href="#"><img src="img/balaji/logo1.jpg" alt=""></a>
+                                </div>
+                                <div class="single-brand">
+                                    <a href="#"><img src="img/brand/logo2.png" alt=""></a>
+                                </div>
+                                <div class="single-brand">
+                                    <a href="#"><img src="img/brand/logo3.webp" alt=""></a>
+                                </div>
+                                <div class="single-brand">
+                                    <a href="#"><img src="img/brand/logo4.webp" alt=""></a>
+                                </div>
+                                <div class="single-brand">
+                                    <a href="#"><img src="img/brand/logo5.webp" alt=""></a>
+                                </div>
+                                
 
+                            </div>
+                            <!-- Mobile horizontal strip (one line, scrollable) -->
+                            <div class="brand-strip-mobile" aria-hidden="true">
+                                <div class="brand-item"><img src="img/balaji/logo1.jpg" alt=""></div>
+                                <div class="brand-item"><img src="img/brand/logo2.png" alt=""></div>
+                                <div class="brand-item"><img src="img/brand/logo3.webp" alt=""></div>
+                                <div class="brand-item"><img src="img/brand/logo4.webp" alt=""></div>
+                                <div class="brand-item"><img src="img/brand/logo5.webp" alt=""></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
-
 
         <!--=====product-tab-start=====-->
         <div class="home-4-product-tab">
@@ -795,9 +1041,9 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                         <div class="feature-tab-area product-tabs">
                             <!-- Tab Navigation -->
                             <div class="tab-nav">
-                                <button class="tab-btn active" data-tab="newarrival">NEW ARRIVAL</button>
-                                <button class="tab-btn" data-tab="onsale">MONTHLY EXCLUSIVE</button>
-                                <button class="tab-btn" data-tab="bestseller">BEST SELLER</button>
+                                <button class="tab-btn active fw-bold" data-tab="newarrival">NEW ARRIVAL</button>
+                                <button class="tab-btn fw-bold" data-tab="onsale">MONTHLY EXCLUSIVE</button>
+                                <button class="tab-btn fw-bold" data-tab="bestseller">BEST SELLER</button>
                             </div>
 
                             <!-- Tab Content -->
@@ -809,29 +1055,44 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                         <!-- <button class="scroll-btn left" onclick="scrollNewArrival(-1)">&#10094;</button> -->
 
                                         <!-- Scrollable Row -->
-                                        <div class="row" id="newarrival-row"
-                                            >
+                                        <div class="row" id="newarrival-row">
                                             <?php foreach ($newArrivalProducts as $product): ?>
-                                                <div class="col-xl-3 col-lg-4 col-md-6">
+                                                <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
                                                     <div class="single-product">
-                                                        <div class="product-img">
-                                                            <a href="product-details.php?id=<?= $product['id'] ?>">
+    <div class="product-img" style="position: relative; overflow: hidden;">
+        <a href="product-details.php?id=<?= $product['id'] ?>">
                                                                 <?php
                                                                 $images = json_decode($product['images'], true);
-                                                                if (!empty($images)): ?>
-                                                                    <img src="admin/<?= htmlspecialchars($images[0]) ?>"
-                                                                        alt="<?= htmlspecialchars($product['product_name']) ?>">
+                                                                if (!empty($images)):
+                                                                    // First image
+                                                                    $firstImage = htmlspecialchars($images[0]);
+                                                                    // Second image (if exists)
+                                                                    $secondImage = isset($images[1]) ? htmlspecialchars($images[1]) : $firstImage;
+                                                                    ?>
+                                                                    <img src="admin/<?= $firstImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                                                        class="primary-img">
+                                                                    <img src="admin/<?= $secondImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                                                        class="secondary-img">
                                                                 <?php endif; ?>
                                                             </a>
-                                                            <span class="badge-new">New</span>
+                                                            <!--<span class="badge-new">New</span>-->
+                                                    
+                                                            <!-- Wishlist Icon -->
+                                                            <div class="wishlist" style="position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 22px;">
+                                                                <a class="wishlistBtn heart" href="wishlist.php?action=add&id=<?= $product['id'] ?>"
+                                                                    title="Add to wishlist">
+                                                                    <i class="fa fa-heart"></i>
+                                                                </a>
+                                                            </div>
                                                         </div>
+                                                    
                                                         <div class="product-content">
                                                             <h5 class="product-name">
-                                                                <a class="extra-text-decoration"
-                                                                    href="product-details.php?id=<?= $product['id'] ?>">
+                                                                <a class="extra-text-decoration" href="product-details.php?id=<?= $product['id'] ?>">
                                                                     <?= htmlspecialchars($product['product_name']) ?>
                                                                 </a>
                                                             </h5>
+                                                    
                                                             <?php
                                                             $product_id = $product['id'];
                                                             $query = "SELECT COUNT(*) AS review_count, AVG(rating) AS avg_rating FROM reviews WHERE product_id = $product_id";
@@ -846,16 +1107,15 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                                                 $product['rating'] = 0;
                                                             }
                                                             ?>
-
+                                                    
                                                             <div class="product-rating">
                                                                 <?= str_repeat('★', $product['rating']) ?>
                                                                 <?= str_repeat('☆', 5 - $product['rating']) ?>
                                                                 <?php if ($product['review_count'] > 0): ?>
-                                                                    <span class="review-count"><?= $product['review_count'] ?>
-                                                                        Review(s)</span>
+                                                                    <span class="review-count"><?= $product['review_count'] ?> Review(s)</span>
                                                                 <?php endif; ?>
                                                             </div>
-
+                                                    
                                                             <div class="price-box">
                                                                 <?php
                                                                 $original_price = (float) $product['price'];
@@ -869,19 +1129,17 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                                                     $final_price -= (float) $product['corporate_discount'];
                                                                 }
                                                                 ?>
-                                                                <span
-                                                                    class="price">₹<?= number_format($final_price, 2) ?></span>
-                                                                <span
-                                                                    class="old-price">₹<?= number_format($original_price, 2) ?></span>
+                                                                <span class="price">₹<?= number_format($final_price, 2) ?></span>
+                                                                <span class="old-price">₹<?= number_format($original_price, 2) ?></span>
                                                                 <?php if ($is_commercial && !empty($product['corporate_discount']) && $product['corporate_discount'] > 0): ?>
-                                                                    <div class="corporate-price"
-                                                                        style="color:green; font-weight:bold;">
+                                                                    <div class="corporate-price" style="color:green; font-weight:bold;">
                                                                         Special Commercial Price Applied
                                                                     </div>
                                                                 <?php endif; ?>
                                                             </div>
                                                         </div>
                                                     </div>
+
                                                 </div>
                                             <?php endforeach; ?>
                                         </div>
@@ -898,28 +1156,44 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                 <div class="tab-pane" id="onsale">
                                     <div class="row">
                                         <?php foreach ($onsaleProducts as $product): ?>
-                                            <div class="col-xl-3 col-lg-4 col-md-6">
+                                            <div class="col-xl-3 col-lg-4 col-md-4 col-6">
                                                 <div class="single-product">
-                                                    <div class="product-img">
-                                                        <a href="product-details.php?id=<?= $product['id'] ?>">
+    <div class="product-img" style="position: relative; overflow: hidden;">
+        <a href="product-details.php?id=<?= $product['id'] ?>">
                                                             <?php
                                                             $images = json_decode($product['images'], true);
-                                                            if (!empty($images)): ?>
-                                                                <img src="admin/<?= htmlspecialchars($images[0]) ?>"
-                                                                    alt="<?= htmlspecialchars($product['product_name']) ?>">
+                                                            if (!empty($images)):
+                                                                // First image
+                                                                $firstImage = htmlspecialchars($images[0]);
+                                                                // Second image (if exists)
+                                                                $secondImage = isset($images[1]) ? htmlspecialchars($images[1]) : $firstImage;
+                                                                ?>
+                                                                <img src="admin/<?= $firstImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                                                    class="primary-img">
+                                                                <img src="admin/<?= $secondImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                                                    class="secondary-img">
                                                             <?php endif; ?>
                                                         </a>
-                                                        <span class="badge-sale">Sale</span>
+                                                        <!--<span class="badge-new">New</span>-->
+                                                
+                                                        <!-- Wishlist Icon -->
+                                                        <div class="wishlist" style="position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 22px;">
+                                                            <a class="wishlistBtn heart" href="wishlist.php?action=add&id=<?= $product['id'] ?>"
+                                                                title="Add to wishlist">
+                                                                <i class="fa fa-heart"></i>
+                                                            </a>
+                                                        </div>
                                                     </div>
+                                                
                                                     <div class="product-content">
                                                         <h5 class="product-name">
-                                                            <a
-                                                                href="product-details.php?id=<?= $product['id'] ?>"><?= htmlspecialchars($product['product_name']) ?></a>
+                                                            <a href="product-details.php?id=<?= $product['id'] ?>">
+                                                                <?= htmlspecialchars($product['product_name']) ?>
+                                                            </a>
                                                         </h5>
+                                                
                                                         <?php
-                                                        $product_id = $product['id']; // Use correct ID field
-                                                    
-                                                        // Fetch average rating and total reviews
+                                                        $product_id = $product['id'];
                                                         $query = "SELECT COUNT(*) AS review_count, AVG(rating) AS avg_rating FROM reviews WHERE product_id = $product_id";
                                                         $result = mysqli_query($conn, $query);
 
@@ -932,14 +1206,117 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                                             $product['rating'] = 0;
                                                         }
                                                         ?>
+                                                
+                                                        <div class="product-rating">
+                                                            <?= str_repeat('★', $product['rating']) ?>
+                                                            <?= str_repeat('☆', 5 - $product['rating']) ?>
+                                                            <?php if ($product['review_count'] > 0): ?>
+                                                                <span class="review-count"><?= $product['review_count'] ?> Review(s)</span>
+                                                            <?php endif; ?>
+                                                        </div>
+                                                
+                                                        <div class="price-box">
+                                                            <?php
+                                                            $original_price = (float) $product['price'];
+                                                            $final_price = $original_price;
+
+                                                            // Apply normal discount
+                                                            if (!empty($product['discount']) && $product['discount'] > 0) {
+                                                                $final_price -= (float) $product['discount'];
+                                                            }
+
+                                                            // Read account type from session
+                                                            $user_account_type = !empty($_SESSION['account_type']) ? strtolower(trim($_SESSION['account_type'])) : null;
+                                                            $is_commercial = ($user_account_type === 'commercial');
+
+                                                            // Apply corporate discount
+                                                            if ($is_commercial && !empty($product['corporate_discount']) && $product['corporate_discount'] > 0) {
+                                                                $final_price -= (float) $product['corporate_discount'];
+                                                            }
+                                                            ?>
+                                                
+                                                            <span class="price">₹<?= number_format($final_price, 2) ?></span>
+                                                            <span class="old-price">₹<?= number_format($original_price, 2) ?></span>
+                                                
+                                                            <?php if ($is_commercial && !empty($product['corporate_discount']) && $product['corporate_discount'] > 0): ?>
+                                                                <div class="corporate-price" style="color:green; font-weight:bold;">
+                                                                    Special Commercial Price Applied
+                                                                </div>
+                                                            <?php endif; ?>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+
+                                <!-- Best Seller Products -->
+                                <div class="tab-pane" id="bestseller">
+                                    <div class="row">
+                                        <?php foreach ($bestsellerProducts as $product): ?>
+                                            <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                                                <div class="single-product">
+                                                    <div class="product-img" style="position: relative; overflow: hidden;">
+    <a href="product-details.php?id=<?= $product['id'] ?>">
+                                                            <?php
+                                                            $images = json_decode($product['images'], true);
+                                                            if (!empty($images)):
+                                                                // First image
+                                                                $firstImage = htmlspecialchars($images[0]);
+                                                                // Second image (if exists)
+                                                                $secondImage = isset($images[1]) ? htmlspecialchars($images[1]) : $firstImage;
+                                                                ?>
+                                                                <img src="admin/<?= $firstImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>" class="primary-img">
+                                                                <img src="admin/<?= $secondImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                                                    class="secondary-img">
+                                                            <?php endif; ?>
+                                                        </a>
+                                                        <!--<span class="badge-new">New</span>-->
+                                                    
+                                                        <!-- Wishlist Icon -->
+                                                        <div class="wishlist" style="position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 22px;">
+                                                            <a class="wishlistBtn heart" href="wishlist.php?action=add&id=<?= $product['id'] ?>" title="Add to wishlist">
+                                                                <i class="fa fa-heart"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+
+                                                    <?php
+                                                    // Fetch product rating & review count dynamically
+                                                    $product_id = $product['id']; // Ensure this is the correct field name
+                                                
+                                                    $query = "SELECT COUNT(*) AS review_count, AVG(rating) AS avg_rating 
+          FROM reviews 
+          WHERE product_id = $product_id";
+                                                    $result = mysqli_query($conn, $query);
+
+                                                    if ($result && mysqli_num_rows($result) > 0) {
+                                                        $reviewData = mysqli_fetch_assoc($result);
+                                                        $product['review_count'] = (int) ($reviewData['review_count'] ?? 0);
+                                                        $product['rating'] = round($reviewData['avg_rating'] ?? 0);
+                                                    } else {
+                                                        $product['review_count'] = 0;
+                                                        $product['rating'] = 0;
+                                                    }
+                                                    ?>
+
+                                                    <div class="product-content">
+                                                        <h5 class="product-name">
+                                                            <a href="product-details.php?id=<?= $product['id'] ?>">
+                                                                <?= htmlspecialchars($product['product_name']) ?>
+                                                            </a>
+                                                        </h5>
 
                                                         <div class="product-rating">
                                                             <?= str_repeat('★', $product['rating']) ?>
                                                             <?= str_repeat('☆', 5 - $product['rating']) ?>
-
                                                             <?php if ($product['review_count'] > 0): ?>
-                                                                <span class="review-count"><?= $product['review_count'] ?>
-                                                                    Review(s)</span>
+                                                                <span class="review-count">
+                                                                    <?= $product['review_count'] ?> Review(s)
+                                                                </span>
                                                             <?php endif; ?>
                                                         </div>
 
@@ -963,12 +1340,10 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                                             }
                                                             ?>
 
-                                                            <span class="price">₹
-                                                                <?= number_format($final_price, 2) ?>
-                                                            </span>
-                                                            <span class="old-price">₹
-                                                                <?= number_format($original_price, 2) ?>
-                                                            </span>
+                                                            <span
+                                                                class="price">₹<?= number_format($final_price, 2) ?></span>
+                                                            <span
+                                                                class="old-price">₹<?= number_format($original_price, 2) ?></span>
 
                                                             <?php if ($is_commercial && !empty($product['corporate_discount']) && $product['corporate_discount'] > 0): ?>
                                                                 <div class="corporate-price"
@@ -978,200 +1353,110 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                                                             <?php endif; ?>
 
                                                             <!-- Temporary debug
-                                                                        <div style="margin-top:5px; font-size:14px; color:blue;">
-                                                                            Account Type (Debug): <?= htmlspecialchars($user_account_type ?? 'Not Set') ?>
-                                                                    </div> -->
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        
-                                    <?php endforeach; ?>
-                                </div>
-                            </div>
-
-                            <!-- Best Seller Products -->
-                            <div class="tab-pane" id="bestseller">
-                                <div class="row">
-                                    <?php foreach ($bestsellerProducts as $product): ?>
-                                        <div class="col-xl-3 col-lg-4 col-md-6">
-                                            <div class="single-product">
-                                                <div class="product-img">
-                                                    <a href="product-details.php?id=<?= $product['id'] ?>">
-                                                        <?php
-                                                        $images = json_decode($product['images'], true);
-                                                        if (!empty($images)): ?>
-                                                            <img src="admin/<?= htmlspecialchars($images[0]) ?>"
-                                                                alt="<?= htmlspecialchars($product['product_name']) ?>">
-                                                        <?php endif; ?>
-                                                    </a>
-                                                    <?php if (strtotime($product['created_at']) > strtotime('-30 days')): ?>
-                                                        <span class="badge-new">Best seller</span>
-                                                    <?php endif; ?>
-                                                </div>
-                                                <?php
-                                                // Fetch product rating & review count dynamically
-                                                $product_id = $product['id']; // Ensure this is the correct field name
-                                            
-                                                $query = "SELECT COUNT(*) AS review_count, AVG(rating) AS avg_rating 
-          FROM reviews 
-          WHERE product_id = $product_id";
-                                                $result = mysqli_query($conn, $query);
-
-                                                if ($result && mysqli_num_rows($result) > 0) {
-                                                    $reviewData = mysqli_fetch_assoc($result);
-                                                    $product['review_count'] = (int) ($reviewData['review_count'] ?? 0);
-                                                    $product['rating'] = round($reviewData['avg_rating'] ?? 0);
-                                                } else {
-                                                    $product['review_count'] = 0;
-                                                    $product['rating'] = 0;
-                                                }
-                                                ?>
-
-                                                <div class="product-content">
-                                                    <h5 class="product-name">
-                                                        <a href="product-details.php?id=<?= $product['id'] ?>">
-                                                            <?= htmlspecialchars($product['product_name']) ?>
-                                                        </a>
-                                                    </h5>
-
-                                                    <div class="product-rating">
-                                                        <?= str_repeat('★', $product['rating']) ?>
-                                                        <?= str_repeat('☆', 5 - $product['rating']) ?>
-                                                        <?php if ($product['review_count'] > 0): ?>
-                                                            <span class="review-count">
-                                                                <?= $product['review_count'] ?> Review(s)
-                                                            </span>
-                                                        <?php endif; ?>
-                                                    </div>
-
-                                                    <div class="price-box">
-                                                        <?php
-                                                        $original_price = (float) $product['price'];
-                                                        $final_price = $original_price;
-
-                                                        // Apply normal discount
-                                                        if (!empty($product['discount']) && $product['discount'] > 0) {
-                                                            $final_price -= (float) $product['discount'];
-                                                        }
-
-                                                        // Read account type from session
-                                                        $user_account_type = !empty($_SESSION['account_type']) ? strtolower(trim($_SESSION['account_type'])) : null;
-                                                        $is_commercial = ($user_account_type === 'commercial');
-
-                                                        // Apply corporate discount
-                                                        if ($is_commercial && !empty($product['corporate_discount']) && $product['corporate_discount'] > 0) {
-                                                            $final_price -= (float) $product['corporate_discount'];
-                                                        }
-                                                        ?>
-
-                                                        <span class="price">₹<?= number_format($final_price, 2) ?></span>
-                                                        <span
-                                                            class="old-price">₹<?= number_format($original_price, 2) ?></span>
-
-                                                        <?php if ($is_commercial && !empty($product['corporate_discount']) && $product['corporate_discount'] > 0): ?>
-                                                            <div class="corporate-price" style="color:green; font-weight:bold;">
-                                                                Special Commercial Price Applied
-                                                            </div>
-                                                        <?php endif; ?>
-
-                                                        <!-- Temporary debug
     <div style="margin-top:5px; font-size:14px; color:blue;">
         Account Type (Debug): <?= htmlspecialchars($user_account_type ?? 'Not Set') ?>
     </div> -->
-                                                    </div>
+                                                        </div>
 
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    
-                                    <?php endforeach; ?>
+
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
                             </div>
-                                                        </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </div>
     <!--=====product-tab-end=====-->
     <!-- service-start -->
-    <div class="home-4-service home-2-service service-area">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 col-sm-4 col-xs-12 service">
-                    <div class="service-logo">
-                        <img src="img/service/2.1.png" alt="" />
-                    </div>
-                    <div class="service-info">
-                        <h2>100% money back guarantee</h2>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit auctor nibh.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-4 col-xs-12 service">
-                    <div class="service-logo">
-                        <img src="img/service/2.2.png" alt="" />
-                    </div>
-                    <div class="service-info">
-                        <h2>Free shipping on oder over 500$</h2>
-                        <p>Duis luctus libero in quam convallis, idpla cerat tellus convallis.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-4 col-xs-12 service">
-                    <div class="service-logo">
-                        <img src="img/service/2.3.png" alt="" />
-                    </div>
-                    <div class="service-info">
-                        <h2>online support 24/7</h2>
-                        <p>Etiam ac purus at lorem commodo vestibulum elementum sed felis.</p>
-                    </div>
-                </div>
-            </div>
+    <!--<div class="home-4-service home-2-service service-area">-->
+    <!--    <div class="container">-->
+    <!--        <div class="row">-->
+    <!--            <div class="col-md-4 col-sm-4 col-xs-12 service">-->
+    <!--                <div class="service-logo">-->
+    <!--                    <img src="img/service/2.1.png" alt="" />-->
+    <!--                </div>-->
+    <!--                <div class="service-info">-->
+    <!--                    <h2>100% money back guarantee</h2>-->
+    <!--                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit auctor nibh.</p>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--            <div class="col-md-4 col-sm-4 col-xs-12 service">-->
+    <!--                <div class="service-logo">-->
+    <!--                    <img src="img/service/2.2.png" alt="" />-->
+    <!--                </div>-->
+    <!--                <div class="service-info">-->
+    <!--                    <h2>Free shipping on oder over 500$</h2>-->
+    <!--                    <p>Duis luctus libero in quam convallis, idpla cerat tellus convallis.</p>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--            <div class="col-md-4 col-sm-4 col-xs-12 service">-->
+    <!--                <div class="service-logo">-->
+    <!--                    <img src="img/service/2.3.png" alt="" />-->
+    <!--                </div>-->
+    <!--                <div class="service-info">-->
+    <!--                    <h2>online support 24/7</h2>-->
+    <!--                    <p>Etiam ac purus at lorem commodo vestibulum elementum sed felis.</p>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </div>-->
+    <!--</div>-->
+    <div class="home-4-service home-2-service service-area" style="padding:0px; ">
+        <div class="container-fluid" style="width:100%;">
+            <img src="img\banner\owner banner.jpg" alt="trust" style="">
         </div>
     </div>
     <!--=====service-end=====-->
+    <?php include 'coupon_applied.php'; ?>
 
     <!-- brand-company-area-start -->
-    <div class="home-4-brand-area py-3">
-        <div class="container-fluid">
-            <div class="row align-items-center">
+    <?php include 'brand.php'; ?>
+    <!--<div class="home-4-brand-area py-3">-->
+    <!--    <div class="container-fluid">-->
+    <!--        <div class="row align-items-center">-->
 
                 <!-- Fixed Brand Logo -->
-                <div class="col-md-2 col-4 text-center">
-                    <div class="single-brand">
-                        <a href="#">
-                            <img src="img\balaji\happy-universal-q-01-TM-1024x1024.png" alt="Fixed Brand" style="max-width:120px;">
-                        </a>
-                    </div>
-                </div>
+    <!--            <div class="col-md-2 col-4 text-center">-->
+    <!--                <div class="single-brand">-->
+    <!--                    <a href="#">-->
+    <!--                        <img src="img\balaji\balaji logo.png" alt="Fixed Brand"-->
+    <!--                            style="max-width:120px;">-->
+    <!--                    </a>-->
+    <!--                </div>-->
+    <!--            </div>-->
 
                 <!-- Moving Carousel for Rest Logos -->
-                <div class="col-md-10 col-8">
-                    <div class="brand-carousels owl-carousel">
+    <!--            <div class="col-lg-10 col-md-10 col-8">-->
+    <!--                <div class="brand-carousels owl-carousel">-->
 
-                        <div class="single-brands">
-                            <a href="#"><img src="img/brand/logo1.webp" alt=""></a>
-                        </div>
-                        <div class="single-brands">
-                            <a href="#"><img src="img/brand/logo2.png" alt=""></a>
-                        </div>
-                        <div class="single-brands">
-                            <a href="#"><img src="img/brand/logo3.webp" alt=""></a>
-                        </div>
-                        <div class="single-brands">
-                            <a href="#"><img src="img/brand/logo4.webp" alt=""></a>
-                        </div>
-                        <div class="single-brands">
-                            <a href="#"><img src="img/brand/logo5.webp" alt=""></a>
-                        </div>
+    <!--                    <div class="single-brands">-->
+    <!--                        <a href="#"><img src="img/brand/highway logo.png" alt=""></a>-->
+    <!--                    </div>-->
+    <!--                    <div class="single-brands">-->
+    <!--                        <a href="#"><img src="img/brand/sharda logo.png" alt=""></a>-->
+    <!--                    </div>-->
+    <!--                    <div class="single-brands">-->
+    <!--                        <a href="#"><img src="img/brand/wave.png" alt=""></a>-->
+    <!--                    </div>-->
+    <!--                    <div class="single-brands">-->
+    <!--                        <a href="#"><img src="img/brand/amul logo.png" alt=""></a>-->
+    <!--                    </div>-->
+    <!--                    <div class="single-brands">-->
+    <!--                        <a href="#"><img src="img/brand/atleo.png" alt=""></a>-->
+    <!--                    </div>-->
 
-                    </div>
-                </div>
+    <!--                </div>-->
+    <!--            </div>-->
 
-            </div>
-        </div>
-    </div>
+    <!--        </div>-->
+    <!--    </div>-->
+    <!--</div>-->
     <!-- brand-company-area-end -->
 
 
@@ -1188,19 +1473,34 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             <div class="row">
                 <?php if (!empty($featuredProducts)): ?>
                     <?php foreach ($featuredProducts as $product): ?>
-                        <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
                             <div class="single-product">
-                                <div class="product-img">
-                                    <a href="product-details.php?id=<?= $product['id'] ?>">
+
+                                <div class="product-img" style="position: relative; overflow: hidden;">
+    <a href="product-details.php?id=<?= $product['id'] ?>">
                                         <?php
                                         $images = json_decode($product['images'], true);
-                                        if (!empty($images)): ?>
-                                            <img src="admin/<?= htmlspecialchars($images[0]) ?>"
-                                                alt="<?= htmlspecialchars($product['product_name']) ?>">
+                                        if (!empty($images)):
+                                            // First image
+                                            $firstImage = htmlspecialchars($images[0]);
+                                            // Second image (if exists)
+                                            $secondImage = isset($images[1]) ? htmlspecialchars($images[1]) : $firstImage;
+                                            ?>
+                                            <img src="admin/<?= $firstImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>" class="primary-img">
+                                            <img src="admin/<?= $secondImage ?>" alt="<?= htmlspecialchars($product['product_name']) ?>"
+                                                class="secondary-img">
                                         <?php endif; ?>
                                     </a>
-                                    <!-- <span class="badge-new">Featured</span> -->
+                                    <!--<span class="badge-new">New</span>-->
+                                
+                                    <!-- Wishlist Icon -->
+                                    <div class="wishlist" style="position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 22px;">
+                                        <a class="wishlistBtn heart" href="wishlist.php?action=add&id=<?= $product['id'] ?>" title="Add to wishlist">
+                                            <i class="fa fa-heart"></i>
+                                        </a>
+                                    </div>
                                 </div>
+
                                 <?php
                                 // Fetch product rating & review count dynamically
                                 $product_id = $product['id']; // Ensure this is the correct field name
@@ -1285,30 +1585,157 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             </div>
         </div>
     </div>
-    <!-- feature-product-end -->
 
-    <!--===== banner-2-start =====-->
-    <!-- <div class="home-4-banner-2">
-                <div class="container">
-                    <div class="banner-box">
-                        <a href="#">
-                            <img src="img/banner/9_1.jpg" alt="" />
-                        </a>
-                    </div>
-                </div>
-            </div> -->
-    <!--===== banner-2-end =====-->
+    <!-- Reels Section -->
+ <!-- Reels Section -->
+<!-- Reels Section -->
+<section class="reels-section container my-5">
+  <div class="product-title text-left mb-3">
+    <h2><span>PRODUCT HIGHLIGHTS</span></h2>
+  </div>
 
-    <!--===== latest-blog-start =====-->
+  <!-- Carousel for Mobile -->
+  <!-- Carousel for Mobile -->
+<div id="reelsCarousel" class="carousel slide d-sm-none" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <!-- Slide 1 (2 videos) -->
+    <div class="carousel-item active">
+      <div class="row">
+        <div class="col-6">
+          <div class="product-img position-relative">
+            <video class="reel-video w-100" muted loop preload="metadata">
+              <source src="img/body/video1.mp4" type="video/mp4">
+            </video>
+            <div class="add-to-cart-btn">
+              <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=1">
+                <i class="fa fa-eye"></i> View Product
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="product-img position-relative">
+            <video class="reel-video w-100" muted loop preload="metadata">
+              <source src="img/body/video2.mp4" type="video/mp4">
+            </video>
+            <div class="add-to-cart-btn">
+              <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=2">
+                <i class="fa fa-eye"></i> View Product
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 (2 videos) -->
+    <div class="carousel-item">
+      <div class="row">
+        <div class="col-6">
+          <div class="product-img position-relative">
+            <video class="reel-video w-100" muted loop preload="metadata">
+              <source src="img/body/video3.mp4" type="video/mp4">
+            </video>
+            <div class="add-to-cart-btn">
+              <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=3">
+                <i class="fa fa-eye"></i> View Product
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="product-img position-relative">
+            <video class="reel-video w-100" muted loop preload="metadata">
+              <source src="img/body/video4.mp4" type="video/mp4">
+            </video>
+            <div class="add-to-cart-btn">
+              <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=4">
+                <i class="fa fa-eye"></i> View Product
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Carousel Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#reelsCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#reelsCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+  <!-- Grid for Desktop -->
+  <div class="row d-none d-sm-flex">
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="product-img position-relative">
+        <video class="reel-video w-100" muted loop preload="metadata">
+          <source src="img/body/video1.mp4" type="video/mp4">
+        </video>
+        <div class="add-to-cart-btn">
+          <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=51">
+            <i class="fa fa-eye"></i> View Product
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="product-img position-relative">
+        <video class="reel-video w-100" muted loop preload="metadata">
+          <source src="img/body/video2.mp4" type="video/mp4">
+        </video>
+        <div class="add-to-cart-btn">
+          <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=95">
+            <i class="fa fa-eye"></i> View Product
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="product-img position-relative">
+        <video class="reel-video w-100" muted loop preload="metadata">
+          <source src="img/body/video3.mp4" type="video/mp4">
+        </video>
+        <div class="add-to-cart-btn">
+          <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=24">
+            <i class="fa fa-eye"></i> View Product
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="product-img position-relative">
+        <video class="reel-video w-100" muted loop preload="metadata">
+          <source src="img/body/video4.mp4" type="video/mp4">
+        </video>
+        <div class="add-to-cart-btn">
+          <a class="btn btn-danger w-100 AddButton" href="product-details.php?id=58">
+            <i class="fa fa-eye"></i> View Product
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 
+    <style>
+        @media (max-width: 768px) {
+            .testimonial-container iframe {
+                height: 400px !important;
+            }
+            @media(max-width: 430.98px){
+            }
+        }
+    </style>
 
-
-    <!--===== latest-blog-end =====-->
-
-    <!--===== testimonial-area-start =====-->
     <!-- testimonial-area-start -->
-    <div class="testimonial-area py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+    <div class="testimonial-area-section py-5">
         <div class="container">
             <div class="testimonial text-center">
                 <div class="testimonial-container shadow-sm p-4 rounded" style="background: #fff;">
@@ -1316,7 +1743,7 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
                     <!-- Header -->
                     <h3 class="section-header mb-2" style="font-weight: 700; color: #333;">
                         <!-- <i class="fas fa-quote-left" style="color: #ff9800; margin-right: 8px;"></i> -->
-                       Testimonials
+                        HAPPY CUSTOMERS
                     </h3>
                     <p class="text-muted mb-4" style="max-width: 600px; margin: 0 auto;">
                         Real Google reviews from our valued customers.
@@ -1335,170 +1762,6 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
         </div>
     </div>
     <!-- testimonial-area-end -->
-
-    <!-- Reels Section -->
-    <section class="reels-section container my-5">
-        <div class="row">
-            <div class="product-title text-left">
-                <h2>
-                    <span>PRODUCT HIGHLIGHTS</span>
-                </h2>
-            </div>
-            <!-- Reel 1 -->
-            <div class="col-md-3 col-sm-6 mb-4">
-                <div class="product-img position-relative">
-                    <video class="reel-video w-100" muted loop preload="metadata">
-                        <source src="img/body/video1.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="add-to-cart-btn">
-                        <a class="btn btn-danger w-100" href="product-details.php?id=1" title="View Product">
-                            <i class="fa fa-eye"></i> View Product
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reel 2 -->
-            <div class="col-md-3 col-sm-6 mb-4">
-                <div class="product-img position-relative">
-                    <video class="reel-video w-100" muted loop preload="metadata">
-                        <source src="img/body/video2.mp4" type="video/mp4">
-                    </video>
-                    <div class="add-to-cart-btn">
-                        <a class="btn btn-danger w-100" href="product-details.php?id=2" title="View Product">
-                            <i class="fa fa-eye"></i> View Product
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reel 3 -->
-            <div class="col-md-3 col-sm-6 mb-4">
-                <div class="product-img position-relative">
-                    <video class="reel-video w-100" muted loop preload="metadata">
-                        <source src="img/body/video3.mp4" type="video/mp4">
-                    </video>
-                    <div class="add-to-cart-btn">
-                        <a class="btn btn-danger w-100" href="product-details.php?id=3" title="View Product">
-                            <i class="fa fa-eye"></i> View Product
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reel 4 -->
-            <div class="col-md-3 col-sm-6 mb-4">
-                <div class="product-img position-relative">
-                    <video class="reel-video w-100" muted loop preload="metadata">
-                        <source src="img/body/video4.mp4" type="video/mp4">
-                    </video>
-                    <div class="add-to-cart-btn">
-                        <a class="btn btn-danger w-100" href="product-details.php?id=4" title="View Product">
-                            <i class="fa fa-eye"></i> View Product
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <style>
-        @media (max-width: 768px) {
-            .testimonial-container iframe {
-                height: 400px !important;
-            }
-        }
-    </style>
-
-    <!-- <div class="testimonial-area">
-            <div class="container">
-                <div class="testimonial">
-                    <div class="testimonial-container">
-                        <div class="testimonial-carousel">
-                            <div class="item">
-                                <div class="author-content">
-                                    <div class="img">
-                                        <img src="img/latest-blog/850-untitled-1.jpg" alt="" />
-                                    </div>
-                                    <div class="content">
-                                        <p class="content-name">Mekirin-H</p>
-                                        <p class="content-email">demo@posthemes.com</p>
-                                    </div>
-                                </div>
-                                <p class="testimonial-p">" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus diam arcu,
-                                    placerat ut odio vel, ultrices vehicula erat. Ut mauris diam, egestas nec lacus sit amet ."
-                                </p>
-                            </div>
-                            <div class="item">
-                                <div class="author-content">
-                                    <div class="img">
-                                        <img src="img/latest-blog/850-untitled-1.jpg" alt="" />
-                                    </div>
-                                    <div class="content">
-                                        <p class="content-name">Mekirin-H</p>
-                                        <p class="content-email">demo@posthemes.com</p>
-                                    </div>
-                                </div>
-                                <p class="testimonial-p">" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus diam arcu,
-                                    placerat ut odio vel, ultrices vehicula erat. Ut mauris diam, egestas nec lacus sit amet ."
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-    <!-- testimonial-area-end -->
-    <!-- brand-area-start -->
-    <!-- <div class="home-4-brand-area">
-        <div class="container owl-carousel-space">
-            <div class="row">
-                <div class="brands">
-                    <div class="brand-carousel">
-                        <div class="col-md-12">
-                            <div class="single-brand">
-                                <a href="#">
-                                    <img src="img/brand/logo1.webp" alt="" />
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="single-brand">
-                                <a href="#">
-                                    <img src="img/brand/logo2.png" alt="" />
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="single-brand">
-                                <a href="#">
-                                    <img src="img/brand/logo3.webp" alt="" />
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="single-brand">
-                                <a href="#">
-                                    <img src="img/brand/logo4.webp" alt="" />
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="single-brand">
-                                <a href="#">
-                                    <img src="img/brand/logo5.webp" alt="" />
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> -->
-    <!-- brand-area-end -->
     <!-- footer-start -->
     <?php include 'footer.php'; ?>
     <!-- footer-end -->
@@ -1669,53 +1932,209 @@ $featuredProducts = getProductsByTag($conn, "FEATURED PRODUCTS");
             });
         });
     </script>
+<script>
+    const videos = document.querySelectorAll(".video-slide"); // all videos
+let currentIndex = 0;
+
+function showVideo(index) {
+  // hide all videos
+  videos.forEach((vid, i) => {
+    vid.style.display = i === index ? "block" : "none";
+    if (i === index) {
+      vid.currentTime = 0; // restart video
+      vid.play().catch(()=>{});
+    } else {
+      vid.pause();
+    }
+  });
+}
+
+// auto change video every 5 seconds
+setInterval(() => {
+  currentIndex = (currentIndex + 1) % videos.length;
+  showVideo(currentIndex);
+}, 5000);
+
+// start with first video
+showVideo(currentIndex);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const videos = document.querySelectorAll(".reel-video");
+
+  // Pause all initially
+  videos.forEach(v => v.pause());
+
+  videos.forEach(video => {
+    const parent = video.closest(".product-img");
+    const btn = parent.querySelector(".add-to-cart-btn");
+
+    // ----- Desktop hover -----
+    video.addEventListener("mouseenter", () => {
+      video.currentTime = 0;
+      video.play().catch(()=>{});
+    //   btn.style.bottom = "15px";
+    //   btn.style.opacity = "1";
+    });
+
+    video.addEventListener("mouseleave", () => {
+      video.pause();
+    //   btn.style.bottom = "-60px";
+    //   btn.style.opacity = "0";
+    });
+
+    // ----- Mobile tap (only show button, no pause/play) -----
+    video.addEventListener("click", () => {
+      btn.style.bottom = "15px";
+      btn.style.opacity = "1";
+    });
+  });
+
+  // ----- Carousel autoplay active video -----
+  const carousel = document.getElementById("reelsCarousel");
+  if (carousel) {
+    carousel.addEventListener("slid.bs.carousel", () => {
+      videos.forEach(v => v.pause());
+      const activeVideo = carousel.querySelector(".carousel-item.active video");
+      if (activeVideo) {
+        activeVideo.currentTime = 0;
+        activeVideo.play().catch(()=>{});
+      }
+    });
+
+    // Start first video
+    const firstVideo = carousel.querySelector(".carousel-item.active video");
+    if (firstVideo) {
+      firstVideo.play().catch(()=>{});
+    }
+  }
+});
+</script>
+
+
+
     <script>
-        document.querySelectorAll(".reel-video").forEach(video => {
-            video.pause(); // make sure video starts paused
-
-            // ----- Desktop hover -----
-            video.addEventListener("mouseenter", () => {
-                video.currentTime = 0;
-                video.play().catch(err => console.log(err));
-            });
-
-            video.addEventListener("mouseleave", () => {
-                video.pause();
-            });
-
-            // ----- Mobile touch -----
-            video.addEventListener("touchstart", () => {
-                video.currentTime = 0;
-                video.play().catch(err => console.log(err));
-            });
-
-            video.addEventListener("touchend", () => {
-                video.pause();
-            });
+        $('.brand-carousels').owlCarousel({
+            loop: true,             // infinite loop
+            margin: 20,             // spacing between logos
+            autoplay: true,         // enable auto scroll
+            autoplayTimeout: 2000,  // delay before next slide
+            autoplaySpeed: 1000,    // smooth speed
+            autoplayHoverPause: true,
+            slideTransition: 'linear', // continuous effect
+            smartSpeed: 3000,       // smooth transition
+            responsive: {
+                0: { items: 2 },
+                576: { items: 3 },
+                768: { items: 4 },
+                992: { items: 5 }
+            }
         });
     </script>
     <script>
-        $('.brand-carousels').owlCarousel({
-    loop: true,             // infinite loop
-    margin: 20,             // spacing between logos
-    autoplay: true,         // enable auto scroll
-    autoplayTimeout: 2000,  // delay before next slide
-    autoplaySpeed: 1000,    // smooth speed
-    autoplayHoverPause: true, 
-    slideTransition: 'linear', // continuous effect
-    smartSpeed: 3000,       // smooth transition
-    responsive:{
-        0:{ items:2 },
-        576:{ items:3 },
-        768:{ items:4 },
-        992:{ items:5 }
-    }
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".wishlistBtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      this.classList.toggle("active");
+      // still goes to wishlist.php
+    });
+  });
 });
-    </script>
+</script>
+<?php include 'preloader.php'; ?>
+
 
 
 
 
 </body>
+
+<div class="modal fade" id="underConstructionModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content popup-box text-center">
+      <div class="modal-body">
+
+        <img src="img/BalajiBannerOFF.webp" class="img-fluid mb-3" />
+
+        <!-- Copy Button -->
+        <button class="btn btn-primary" onclick="copyPromoCode()">
+          Copy Promo Code
+        </button>
+
+        <p
+          id="copyMsg"
+          style="margin-top:10px;color:green;display:none;"
+        >
+          Promo code copied!
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const modalElement = document.getElementById("underConstructionModal");
+  const modal = new bootstrap.Modal(modalElement);
+  modal.show();
+});
+
+// Promo code (NOT visible on UI)
+const PROMO_CODE = "BALAJI50";
+
+function copyPromoCode() {
+  navigator.clipboard.writeText(PROMO_CODE).then(() => {
+    const msg = document.getElementById("copyMsg");
+    msg.style.display = "block";
+
+    setTimeout(() => {
+      msg.style.display = "none";
+    }, 2000);
+  });
+}
+</script>
+
+<!-- Bootstrap CSS & JS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<?php include 'preloader.php'; ?>
+
+<style>
+/* Centered popup box look */
+.popup-box {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.4s ease;
+  margin: auto;
+  padding: 20px;
+}
+
+.popup-box img {
+  max-width: 100%;
+  height: auto;
+}
+
+.popup-box .btn {
+  border-radius: 25px;
+  padding: 10px 25px;
+  transition: background 0.3s;
+}
+
+.popup-box .btn:hover {
+  background: #0056b3;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+
 
 </html>

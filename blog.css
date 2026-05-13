@@ -2,11 +2,18 @@
     padding-bottom: 50px !important;
 }
 .blog-title{
-        text-align: center;
-    padding-top: 15px;
+        /*text-align: center;*/
+    padding-top: 10px;
     color: black;
-    font-size: 25px;
+    font-size: 20px;
 }
 .blog-content p {
-    text-align: center;
+    /*text-align: center;*/
+}
+
+.aboutSection{
+    display: flex;
+    justify-content: center;
+    margin: 20px 0px;
+    gap: 100px !important;
 }

@@ -9,7 +9,8 @@ require_once 'includes/session_timeout.php';
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="x-ua-compatible" content="ie=edge">
-	<title>Balaji | Privacy Policy</title>
+	<link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
+	<title>Balaji Furniture</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<!-- Bootstrap 5 CSS -->

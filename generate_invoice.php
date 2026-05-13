@@ -64,6 +64,7 @@ function generateInvoiceHTML($order, $order_items, $subtotal) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invoice - Order #<?php echo htmlspecialchars($order['order_id']); ?></title>
     <link rel="stylesheet" href="css/bootstrap.min.css">

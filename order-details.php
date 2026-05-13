@@ -20,7 +20,7 @@ if (!$order_id) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Error - Balaji</title>
+        <title>Balaji Furniture</title></title>
         <link href="img/favicon.ico" type="image/x-icon" rel="shortcut icon">
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="style.css">
@@ -50,8 +50,8 @@ if ($stmt_order === false) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Error - Balaji</title>
-        <link href="img/favicon.ico" type="image/x-icon" rel="shortcut icon">
+        <title>Balaji Furniture</title>
+         <link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="style.css">
     </head>
@@ -153,6 +153,8 @@ while ($item = $result_items->fetch_assoc()) {
     $subtotal += $item_total;
 
     $order_items[] = [
+        'id'       => $item['id'],
+        'product_id' => $item['product_id'],
         'name'     => $item['product_name'] ?? "Product (ID: " . $item['product_id'] . ")",
         'quantity' => $item['quantity'],
         'price'    => $item['price'],
@@ -465,7 +467,7 @@ $stmt_items->close();
 
            <div class="action-buttons">
     <a href="my-account.php#my-orders" class="back-button">⬅ Back to My Orders</a>
-    <a href="generate_invoice.php?order_id=<?php echo htmlspecialchars($order['order_id']); ?>" 
+    <a href="./newpdf/new.php?order_id=<?php echo htmlspecialchars($order['order_id']); ?>" 
        class="download-invoice-btn" target="_blank">
         <i class="fa fa-file-pdf-o"></i> View Invoice
     </a>

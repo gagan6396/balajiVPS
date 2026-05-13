@@ -11,7 +11,7 @@ include 'connect.php';
         <title>Balaji About</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="img/favicon.ico" type="image/x-icon" rel="shortcut icon">
+		<link href="img/Balaji1.png" type="image/x-icon" rel="shortcut icon">
         <!-- Place favicon.ico in the root directory -->
 		<!-- google font -->
 		<link href='https://fonts.googleapis.com/css?family=Lato:400,100,300,700,900' rel='stylesheet' type='text/css'>
@@ -34,6 +34,7 @@ include 'connect.php';
 		<!-- style css -->
 		<link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="header.css">
+         <link rel="stylesheet" href="Balaji_Responsive.css">
 		<!-- responsive css -->
         <link rel="stylesheet" href="css/responsive.css">
         <link rel="stylesheet" href="css/animate.css">
@@ -47,14 +48,19 @@ include 'connect.php';
     </head>
     <body>
        <?php include 'header.php'; ?>
-                    <section class="AboutSection">
+                   <section class="AboutSections">
   <div class="image-wrapper">
-    <img src="img\about.jpeg" class="AboutwrapperImage" />
-    <h1 class="aboutUs-Heading">ABOUT US</h1>
-    <div class="AboutDivWrapper">
-        <a class="AboutHome"> HOME </a> &nbsp/ &nbsp <a class="AboutHome">ABOUT US</a>
-    </div>
-  </div>
+  <!-- Desktop / Laptop Image -->
+  <img src="img/banner/about-us.png" 
+       class="AboutwrapperImage d-none d-md-block" 
+       alt="About Us Desktop">
+
+  <!-- Mobile Image -->
+  <img src="img\mobile-screen-banner\about us .jpg" 
+       class="AboutwrapperImage d-block d-md-none" 
+       alt="About Us Mobile">
+</div>
+
 </section>
 
     <section>
@@ -63,7 +69,7 @@ include 'connect.php';
                 <div class="row">
                     <!-- Image with left-to-right animation -->
                    <div class="col-md-6 col-sm-6 col-xs-12 wow slideInLeft" data-wow-delay="0.2s">
-                       <img src="img/slider/5.jpg" alt="main slider" title="#htmlcaption1" class="AboutImage"/>
+                       <img src="img/about us second banner.png" alt="main slider" title="#htmlcaption1" class="AboutImage"/>
                     </div>
 
                     <!-- Text with fade-in animations -->
@@ -71,34 +77,32 @@ include 'connect.php';
                         <div class="AboutUs-Wrapper">
                            <h1 class="aboutHead wow fadeInDown" data-wow-delay="0.3s">ABOUT BALAJI</h1>
                             <p class="aboutParagraph pt-3 wow fadeInUp" data-wow-delay="0.5s">
-                              Unveiling the Spirit of Balaji Furniture: A Luxurious Fusion of Comfort and Connectivity
-                            </p>
-                            <p class="aboutParagraph wow fadeInUp" data-wow-delay="0.7s">
-                             The Inception of Balaji Furniture: A Symbolic Expedition initiated in 2003 by its Founder, Mr. Naveen Goel, 
+                              Unveiling the Spirit of Balaji Furniture: A Luxurious Fusion of Comfort and Connectivity. The Inception of Balaji Furniture: A Symbolic Expedition initiated in 1999 by its Founder, Mr. Naveen Goel, 
                              hailing from the small city of Amroha in Uttar Pradesh and relocating to Dehradun in 1999. Subsequently, he commenced the production of High-Quality Office Furniture.”
                             </p>
-                            <a href="" class="AboutWrapperButton wow fadeInUp" data-wow-delay="0.9s">
+                           
+                            <!-- <a href="" class="AboutWrapperButton wow fadeInUp" data-wow-delay="0.9s">
                               Read More
-                            </a>
+                            </a> -->
                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <section class="AboutUSwrapper">
-        <div class="container">
+    <section class="AboutUSwrapper aboutusimg">
+        <div class="container-fluid">
             <div class="AboutBoxWrapper">
                 <h1 class="aboutUniversal  wow fadeInUp" data-wow-delay="0.3s">Discovering the Essence of Balaji Furniture: A Harmonious Fusion of Luxury, Comfort, and Connection.</h1>
                     <div class="row">
                         <div class="col-md-6 col-sm-6  col-xs-12  wow fadeInUp" data-wow-delay="0.5s">
-                            <p class="aboutParagraph pt-5">"The enterprise 'JAY SHRI BALAJI FOAM & FURNITURE', popularly referred to as 'BALAJI FURNITURE', embarked on its symbolic journey in 2003 under the guidance of its founder, Mr. Naveen Goel, a native of Amroha, Uttar Pradesh, who relocated to Dehradun in 1999.</p>
-                            <p  class="aboutParagraph">Initially focusing on manufacturing high-quality office furniture, the firm has since evolved into a prominent Distributor of Plastic Furniture, representing renowned brands such as 'Amul', 'Spark', 'Highway', 'Neelam', 'Vardhmaan', 'Omaxe', 'Marble', 'Sharda' and 'Prime Gold'.</p>
-                            <p  class="aboutParagraph">Serving clientele across Dehradun and extending its reach throughout Uttarakhand, the company's manufacturing arm operates under the brand 'HAPPY UNIVERSAL', proudly recognized as one of Dehradun's pioneering trademarked furniture brands."</p>
+                            <p class="aboutParagraph pt-5">"The enterprise 'JAY SHRI BALAJI FOAM & FURNITURE', popularly referred to as 'BALAJI FURNITURE', embarked on its symbolic journey in 1999 under the guidance of its founder, <span style="color:black;font-weight:bold"> Mr. Naveen Goel </span>, a native of Amroha, Uttar Pradesh, who relocated to Dehradun in 1999.</p>
+                            <p  class="aboutParagraph">Initially focusing on manufacturing high-quality office furniture, the firm has since evolved into a prominent Distributor of Plastic Furniture, representing renowned brands such as <span style="color:black;font-weight:bold">'Amul'</span>, <span style="color:black;font-weight:bold">'Highway'</span>, <span style="color:black;font-weight:bold">'Marble'</span>, <span style="color:black;font-weight:bold">'Sharda'</span>, <span style="color:black;font-weight:bold">'Wave'</span> and <span style="color:black;font-weight:bold">'Atleo'</span> .</p>
+                            <p  class="aboutParagraph">Serving clientele across Dehradun and extending its reach throughout Uttarakhand, the company's manufacturing arm operates under the brand <span style="color:black;font-weight:bold"> 'HAPPY UNIVERSAL'</span> , proudly recognized as one of Dehradun's pioneering trademarked furniture brands."</p>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12 wow slideInRight" data-wow-delay="1s">
                             <div class="DiscoveringImage">
-                                <img src="img/body/5_2.jpg" class="discoverAboutImg">
+                                <img src="img/where comfot meet.png" class="discoverAboutImg">
 
                             </div>
                         </div>
@@ -107,22 +111,35 @@ include 'connect.php';
 </div>
 </section>
 
+
+ <div class="">
+                    <div class="col-md-12 text-center">
+                        <div class="fadeInUp animated">
+                            <h1 class="services_h AboutServices">
+                                Licensed And Authorised
+                                <span style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: #c19f66;"></span>
+                            </h1>
+                        </div>
+                    </div>
+                </div>
     <section class="marqu">
+        
+        <h3 class="text-center"> </h3>
         <div class="carousel-wrapper">
             <div class="custom-slick-carousel marq ">
-                <div><img src="img/balaji/logo1.png" class="d-block w-100" alt="..." height="20"/></div>
+                <div><img src="img/balaji/logo1.jpg" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo2.jpg" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo3.png" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo4.jpg" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo5.jpg" class="d-block w-100" alt="..." height="20"/></div>
-                <div><img src="img/balaji/logo1.png" class="d-block w-100" alt="..." height="20"/></div>
+                <div><img src="img/balaji/logo1.jpg" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo2.jpg" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo3.png" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo4.jpg" class="d-block w-100" alt="..." height="20"/></div>
                 <div><img src="img/balaji/logo5.jpg" class="d-block w-100" alt="..." height="20"/></div>
             </div>
         </div>
-    </section>
+      </section>
 
 
    <section class="balaji-family-section" style="padding: 100px 0; background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%); position: relative;">
@@ -132,11 +149,11 @@ include 'connect.php';
     <!-- Heading Area -->
     <div class="container">
         <div class="section-heading text-center wow fadeInDown" data-wow-delay="0.2s" style="margin-bottom: 70px;">
-            <h1 class="section-title" style="font-size: 2.8rem; color: #333; font-weight: 700; position: relative; display: inline-block; padding-bottom: 15px;">
+            <h1 class="section-title">
                 The Balaji Furniture Family
                 <span style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: #c19f66;"></span>
             </h1>
-            <p class="section-subtitle" style="font-size: 1.2rem; color: #555; line-height: 1.6; margin-top: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <p class="section-subtitle">
                 Where Comfort Meets Style, and Customers Are Family. From Dehradun's Heart to Uttarakhand's Soul,
                 We're More Than a Brand - We're Your Story.
             </p>
@@ -160,69 +177,87 @@ include 'connect.php';
                                 <polygon points="0,0 0,100 100,100"></polygon>
                             </svg>
                         </div>
-                        <img src="img/balaji/happy-universal-q-01-TM-1024x1024.png" alt="Happy Universal logo " 
-                             style="width: auto;height: 500px;/* object-fit: cover; */padding: 54px 10px;justify-content: center;display: flex;margin-top: 113px;margin-left: 40px;">
+                        <img src="img\balaji\balaji logo.png" alt="Happy Universal logo " class="HappyUniversallogo ">
                     </div>
                 </div>
 
                 <!-- Text Column -->
-                <div class="col-lg-7 col-md-6">
-                    <div class="family-text-content wow fadeInRight" data-wow-delay="0.4s" style="padding: 50px 40px; height: 100%; display: flex; flex-direction: column; justify-content: center;">
-                        <div class="logo-label" style="display: inline-block; background: #c19f66; color: white; padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; margin-bottom: 25px; font-weight: 600;">
-                            HAPPY UNIVERSAL 
-                        </div>
-                        
-                        <h2 class="content-title" style="font-size: 2rem; color: #333; margin-bottom: 25px; font-weight: 700; position: relative; padding-bottom: 15px;">
-                            Our Symbol of Joy & Quality
-                            <span style="position: absolute; bottom: 0; left: 0; width: 50px; height: 3px; background: #c19f66;"></span>
-                        </h2>
-                        
-                        <div class="content-paragraphs" style="position: relative;">
-                            <p class="content-para" style="color: #555; line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; position: relative; padding-left: 30px;">
-                                <span style="position: absolute; left: 0; top: 0; color: #c19f66; font-weight: bold;">→</span>
-                                At the core of innovation lies the brand 'HAPPY UNIVERSAL'. The logo features a 'happy face', reflecting the founder's hometown name 'HAPPY'. The term 'UNIVERSAL' signifies our commitment to creating products with a luxurious aesthetic for workplaces and enhancing lifestyles with comfort.
-                            </p>
-                            
-                            <p class="content-para" style="color: #555; line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; position: relative; padding-left: 30px;">
-                                <span style="position: absolute; left: 0; top: 0; color: #c19f66; font-weight: bold;">→</span>
-                                It embodies a philosophy where our product range transcends boundaries, offering a universal appeal. Our products are emotionally intertwined with the people of Uttarakhand and across India, as evidenced by our extensive loyal customer base spanning over 21 years and counting, dedicated to BALAJI FURNITURE.
-                            </p>
-                            
-                            <p class="content-para" style="color: #555; line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; position: relative; padding-left: 30px;">
-                                <span style="position: absolute; left: 0; top: 0; color: #c19f66; font-weight: bold;">→</span>
-                                HAPPY UNIVERSAL takes pride in crafting universally luxurious products that redefine workplaces and elevate lifestyles. Our brand places a strong emphasis on quality assurance, offering a wide range of office furniture and plastic furniture to meet our customers' needs.
-                            </p>
-                        </div>
-                        
-                        <div class="achievement-badges" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px;">
-                            <div class="badge" style="background: rgba(193, 159, 102, 0.1); padding: 10px 20px; border-radius: 30px; display: flex; align-items: center;">
-                                <span style="background: #c19f66; color: white; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">21</span>
-                                <span style="color: #333; font-weight: 600;">Years of Excellence</span>
-                            </div>
-                            
-                            <div class="badge" style="background: rgba(193, 159, 102, 0.1); padding: 10px 20px; border-radius: 30px; display: flex; align-items: center;">
-                                <span style="background: #c19f66; color: white; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">∞</span>
-                                <span style="color: #333; font-weight: 600;">Universal Appeal</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               <div class="col-lg-7 col-md-6">
+  <div class="family-text-content wow fadeInRight" data-wow-delay="0.4s"
+       style="padding: 50px 40px; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+
+    <!-- Label -->
+    <div class="logo-label"
+         style="display: inline-block; background: #c19f66; color: white; padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; margin-bottom: 25px; font-weight: 700; letter-spacing: 1px;">
+      HAPPY UNIVERSAL
+    </div>
+
+    <!-- Title -->
+    <h2 class="content-title">
+      Our Symbol of Joy & Quality
+      <span class="AboutSpan"></span>
+    </h2>
+
+    <!-- Paragraphs -->
+    <div class="content-paragraphs">
+      <p class="aboutParagraph">
+        <span style="position: absolute; left: 0; top: 0; color: #c19f66; font-weight: bold;">→</span>
+        At the core of innovation lies the brand <strong>HAPPY UNIVERSAL</strong>.  
+        The logo features a <strong>happy face</strong>, reflecting the founder's hometown name <strong>HAPPY</strong>.  
+        The term <strong>UNIVERSAL</strong> signifies our commitment to creating products with a luxurious aesthetic 
+        for workplaces and enhancing lifestyles with comfort.
+      </p>
+
+      <p class="aboutParagraph">
+        <span style="position: absolute; left: 0; top: 0; color: #c19f66; font-weight: bold;">→</span>
+        It embodies a philosophy where our product range transcends boundaries, offering a universal appeal.  
+        Our products are emotionally intertwined with the people of Uttarakhand and across India, as evidenced 
+        by our extensive loyal customer base spanning <strong>over 26 years</strong> and counting, dedicated to 
+        <strong>BALAJI FURNITURE</strong>.
+      </p>
+
+   <p class="aboutParagraph">
+        <span style="position: absolute; left: 0; top: 0; color: #c19f66; font-weight: bold;">→</span>
+        <strong>HAPPY UNIVERSAL</strong> takes pride in crafting universally luxurious products that redefine 
+        workplaces and elevate lifestyles. Our brand places a strong emphasis on <strong>quality assurance</strong>, 
+        offering a wide range of office furniture and plastic furniture to meet our customers' needs.
+      </p>
+    </div>
+
+    <!-- Badges -->
+    <div class="achievement-badges">
+      <div class="badge Aboutbadge">
+        <span style="background: #c19f66; color: white; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">26</span>
+        <span class="AboutSpans" style="color: #333; font-weight: 600;">Years of Excellence</span>
+      </div>
+
+      <div class="badge Aboutbadge">
+        <span style="background: #c19f66; color: white; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">∞</span>
+        <span class="AboutSpans" style="color: #333; font-weight: 600;">Universal Appeal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
             </div>
         </div>
     </div>
-</section>     <!-- testinomanials -->
+</section> 
+
+<!-- testinomanials -->
+<?php include 'brand.php'; ?>
        
   <section id="testimonials" class="testimonials section">
     <h1>TESTIMONIAL</h1>
     <div class="carousel-wrappers">
         <div class="test-slick-carousel ">
-            <div class="card AboutCard"><h1 >bharat bishnoi</h1>
-            <p >Bought an office chair from Balaji Furniture. The price difference from retail is a lot with no compromise in quality</p>
+            <div class="card AboutCard"><h1 >ANKIT KUMAR </h1>
+            <p >Best office furniture showroom in dehradun...</p>
                 <span class="fa fa-star checked"></span>
        <span class="fa fa-star checked"></span>
        <span class="fa fa-star checked"></span>
-       <span class="fa fa-star"></span>
-       <span class="fa fa-star"></span>
+       <span class="fa fa-star checked"></span>
+       <span class="fa fa-star checked"></span>
       </div>
        <div class="card AboutCard"><h1 >manvi semalty</h1>
        <p >They have a really good collection and the quality is amazing. I will definitely buy from them again.</p>
@@ -232,101 +267,143 @@ include 'connect.php';
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
       </div>
-       <div class="card AboutCard"><h1 >Manish sharma</h1>
-        <p >Got wide range of collection to choose from, Best quality products from a reliable seller… Will visit u again.</p>
+       <div class="card AboutCard"><h1 >Rishabh Agarwal </h1>
+        <p >Good quality products available in all over dehradun in office furnitures and home furnitures, must visit with your family and colleagues.</p>
          <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
-<span class="fa fa-star"></span>
+<span class="fa fa-star checked"></span>
       </div>
-      <div class="card AboutCard"><h1 >Priya Mehra</h1>
-        <p >Bought an office chair from Balaji Furniture. The price difference from retail is a lot with no compromise in quality</p>
+      <div class="card AboutCard"><h1 >Saksham Maithani</h1>
+        <p >Amazing quality and beautiful designs! I bought a sofa set from Balaji Furniture and it completely transformed my living room.
+           Great customer service and timely delivery too. Highly recommended!</p>
          <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
-<span class="fa fa-star"></span>
-<span class="fa fa-star"></span>
+<span class="fa fa-star checked"></span>
+<span class="fa fa-star checked"></span>
       </div>
-       <div class="card AboutCard"><h1 >bharat bishnoi</h1>
-        <p >Got wide range of collection to choose from, Best quality products from a reliable seller… Will visit u again.</p>
-        <span class="fa fa-star checked"></span>
-<span class="fa fa-star checked"></span>
-<span class="fa fa-star checked"></span>
-<span class="fa fa-star checked"></span>
-<span class="fa fa-star"></span>
-      </div>
-      <div class="card AboutCard"><h1 >Ravi Mehra</h1>
-        <p >Bought an office chair from Balaji Furniture. The price difference from retail is a lot with no compromise in quality</p>
+      <div class="card AboutCard"><h1 >Neeraj Gupta</h1>
+        <p >Plastic chair in best Quality in dehradun more visit</p>
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
       </div>
-       <div class="card AboutCard"><h1 >manvi semalty</h1>
-        <p >They have a really good collection and the quality is amazing. I will definitely buy from them again.</p>
+       <div class="card AboutCard"><h1 >Khusboo Topwal</h1>
+        <p >Got a study chair from this shop, and it’s super comfy! Good quality, fair price, and helpful staff.They also have huge variety of chairs for office setup, plastic chairs etc..Highly recommend if you need a chair for long study hours, or work setup😌</p>
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
-<span class="fa fa-star"></span>
+<span class="fa fa-star checked"></span>
+      </div>      
+       <div class="card AboutCard"><h1 >Nitin Thapa</h1>
+        <p >All furniture are good</p>
+        <span class="fa fa-star checked"></span>
+<span class="fa fa-star checked"></span>
+<span class="fa fa-star checked"></span>
+<span class="fa fa-star checked"></span>
+<span class="fa fa-star checked"></span>
       </div>
     </div>
     </div>
   </section>
 
-        <!-- From Our Director's Desk Section -->
-        <section class="directors-desk-section" style="background: #ffffff; padding: 35px 0;">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="director-image-wrapper wow fadeInLeft" data-wow-delay="0.3s" style="position: relative; padding-right: 30px;">
-                            <img src="img\dir.jpg" alt="Shubhang Goel - Managing Director" style="width: auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                            <div class="director-info" style="position: absolute; bottom: 20px; left: 20px; background: #c1a283; padding: 15px 25px; border-radius: 5px; color: white;">
-                                <h4 style="margin: 0; font-weight: 600;">Shubhang Goel</h4>
-                                <p style="margin: 5px 0 0; font-size: 14px;">Managing Director</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="director-content wow fadeInRight" data-wow-delay="0.5s" style="padding-left: 30px;">
-                            <h2 class="section-title" style="font-size: 32px; color: #333; margin-bottom: 30px; font-weight: 700; position: relative;">
-                                From Our Director's Desk
-                                <div class="title-divider" style="width: 80px; height: 3px; background: #c1a283; margin-top: 15px;"></div>
-                            </h2>
-                            
-                            <div class="mission-vision-box" style="margin-bottom: 30px; padding-top:30px;">
-                                <div class="icon-title" style="display: flex; align-items: center; margin-bottom: 15px;">
-                                    <div class="icon-wrapper" style="font-size: 24px; color: #c1a283; margin-right: 15px;">
-                                        <i class="fa fa-bullseye"></i>
-                                    </div>
-                                    <h3 style="font-size: 22px; color: #333; margin: 0; font-weight: 600;">Mission</h3>
-                                </div>
-                                <p style="font-size:20px; color: #555; line-height: 1.7; font-style: italic; border-left: 3px solid #c1a283; padding-left: 20px; margin-left: 39px;">
-                                    "Elevating Living Standards Through Innovative, Sustainable, and Affordable Furniture Solutions, Inspiring Comfort and Joy in Every Space."
-                                </p>
-                            </div>
-                            
-                            <div class="mission-vision-box">
-                                <div class="icon-title" style="display: flex; align-items: center; margin-bottom: 15px;">
-                                    <div class="icon-wrapper" style="font-size: 24px; color: #c1a283; margin-right: 15px;">
-                                        <i class="fa fa-eye"></i>
-                                    </div>
-                                    <h3 style="font-size: 22px; color: #333; margin: 0; font-weight: 600;">Vision</h3>
-                                </div>
-                                <p style="font-size:20px; color: #555; line-height: 1.7; font-style: italic; border-left: 3px solid #c1a283; padding-left: 20px; margin-left: 39px;">
-                                    "Striving to Lead as a Global Furniture Brand, Redefining Modern Living with Timeless Design, Eco-Conscious Practices, and Customer-Centricity, Crafting Homes of Individuality and Harmony."
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      
+<!-- Mission Section - From Founder -->
+<!-- Founder Section -->
+<section class="founder-section py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-start">
+      
+      <!-- Founder Image -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <div class="position-relative">
+          <img src="img/father photo.png" alt="Mr. Naveen Goel - Founder"
+               class="img-fluid rounded shadow">
+          <div class="founder-caption p-3 bg-dark text-white rounded position-absolute bottom-0 start-0">
+            <h5 class="mb-0 fw-bold">Naveen Goel</h5>
+            <small>Founder, Balaji Furniture & Happy Universal</small>
+          </div>
+        </div>
+      </div>
 
+      <!-- Founder Content -->
+      <div class="col-md-6">
+        <h3 class="fw-bold mb-3 text-dark">Mission – From the Desk of Our Founder</h3>
+
+      <p class="aboutParagraph">
+          “When I started Balaji Furniture back in <strong>1999</strong>, my dream was simple — to bring
+          <strong>comfort</strong>, <strong>durability</strong>, and <strong>beauty</strong> into people’s lives.
+          Furniture, to me, has never been just <strong>wood</strong>, <strong>foam</strong>, or <strong>plastic</strong>;
+          it has always been about creating spaces where families laugh together, students learn together,
+          and professionals build their dreams.
+        </p>
+
+       <p class="aboutParagraph">
+          My mission has always been to craft products that people can trust — furniture that feels
+          like family, built with honesty, care, and long-lasting strength. For <strong>over 26 years</strong>,
+          this mission has guided every decision we’ve made at Balaji, and it will continue to do so as
+          long as even one home or one office chooses us to be part of their story.”
+        </p>
+
+        <p class="founder-sign fw-bold text-dark mb-0">— Naveen Goel</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Vision Section - From Managing Director -->
+<section class="py-5">
+  <div class="container">
+    <!-- Align items to top -->
+    <div class="row align-items-start flex-md-row-reverse">
+
+      <!-- Director Image -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <div class="position-relative">
+          <img src="img/dir.jpg" alt="Mr. Shubhang Goel - Managing Director"
+               class="img-fluid rounded shadow">
+          <div class="p-3 bg-dark text-white rounded position-absolute bottom-0 start-0">
+            <h5 class="mb-0 fw-bold">Shubhang Goel</h5>
+            <small>Managing Director</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Director Content -->
+      <div class="col-md-6">
+        <h3 class="fw-bold mb-3 text-dark">🚀 Vision – From the Next Generation</h3>
+
+       <p class="aboutParagraph">
+          “I have grown up watching Balaji Furniture touch lives, from the classrooms of 
+          <strong>schools</strong> to the halls of <strong>government institutions</strong> and the comfort of family homes. 
+          For me, the vision is to take this legacy beyond borders — to combine our tradition of 
+          <strong>trust</strong> with <strong>modern design</strong>, <strong>innovation</strong>, and <strong>sustainability</strong>.
+        </p>
+
+        <p class="aboutParagraph">
+          The future I see for Balaji is <strong>bold</strong>: furniture that not only fills a space but transforms it,
+          products that are proudly <strong>‘Made in Dehradun’</strong> yet celebrated across <strong>India</strong> and beyond. 
+          I want <strong>Happy Universal</strong> to stand for more than just a brand — it should be an emotion, 
+          a symbol of timeless <strong>comfort</strong>, and a <strong>universal language of design</strong>. My vision is to carry forward what my father built with dedication, and reimagine it for a
+          <strong>new generation</strong> — where Balaji Furniture is not just chosen, but <strong>cherished</strong>.”
+        </p>
+
+        
+
+        <p class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">— Shubhang Goel</p>
+      </div>
+
+    </div>
+  </div>
+</section>
         <!--Why choose us  -->
-         <section class="why-choose-us-section" style="background-color: #f8f9fa; padding: 80px 0;">
+         <section class="why-choose-us-section">
             <div class="container">
                 <div class="row text-center mb-5">
                     <div class="col-12">
@@ -351,7 +428,7 @@ include 'connect.php';
                             <div class="icon-wrapper mb-4" style="font-size: 48px; color: #c19f66;">
                                 <!-- <i class="fa fa-smile-o"></i> -->
                             </div>
-                            <h3 style="font-size: 20px; color: #333; margin-bottom: 15px; font-weight: 600;">21+ Years, 10,000+ Smiles</h3>
+                            <h3 style="font-size: 20px; color: #333; margin-bottom: 15px; font-weight: 600;">26+ Years, 10,000+ Smiles</h3>
                             <p style="color: #666; line-height: 1.6;">Our Commitment to Customer Happiness</p>
                         </div>
                     </div>
@@ -362,7 +439,7 @@ include 'connect.php';
                                 <!-- <i class="fa fa-handshake-o"></i> -->
                             </div>
                             <h3 style="font-size: 20px; color: #333; margin-bottom: 15px; font-weight: 600;">Empowering Uttarakhand</h3>
-                            <p style="color: #666; line-height: 1.6;">Empowering Uttarakhand's Furniture Sector Since 2003!</p>
+                            <p style="color: #666; line-height: 1.6;">Empowering Uttarakhand's Furniture Sector Since 1999!</p>
                         </div>
                     </div>
                 </div>

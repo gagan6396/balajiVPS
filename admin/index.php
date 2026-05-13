@@ -8,7 +8,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 
 // Database connection
-$conn = new mysqli("127.0.0.1", "root", "", "balaji");
+
 if ($conn->connect_error) {
      die("Connection failed: " . $conn->connect_error);
 }

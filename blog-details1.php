@@ -7,10 +7,10 @@ include 'connect.php';
     <head>
      <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Blog || Vonia</title>
+        <title>Balaji Furniture</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="img/favicon.ico" type="image/x-icon" rel="shortcut icon">
+		<link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
         <!-- Place favicon.ico in the root directory -->
 		<!-- google font -->
 		<link href='https://fonts.googleapis.com/css?family=Lato:400,100,300,700,900' rel='stylesheet' type='text/css'>

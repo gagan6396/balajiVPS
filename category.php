@@ -26,8 +26,9 @@ try {
 <html lang="en">
 <head> 
     <meta charset="UTF-8">
+    <link href="img/Balaji.png" type="image/x-icon" rel="shortcut icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Categories - Balaji Furniture</title>
+    <title>Balaji Furniture</title>
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/font-awesome.min.css" rel="stylesheet">
     <style>

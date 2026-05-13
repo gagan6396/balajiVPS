@@ -1,10 +1,10 @@
 <?php
 session_start();
 include 'db_connect.php';
-if (!isset($_SESSION['admin_id']))  {
+if (!isset($_SESSION['admin_id'])) {
      header("Location: auth-signin.php");
      exit;
- } // Include database connection file
+} // Include database connection file
 
 // Pagination settings
 $limit = 10; // Number of orders per page
@@ -43,6 +43,8 @@ $totalPages = ceil($totalOrders / $limit);
      <!-- Theme Config js (Require in all Page) -->
      <script src="assets/js/config.js"></script> <!-- Iconify -->
      <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+     <!-- SweetAlert2 for better alerts -->
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -78,7 +80,7 @@ $totalPages = ceil($totalOrders / $limit);
                                                             <td><?= $row['user_id']; ?></td>
                                                             <td>₹<?= number_format($row['amount'], 2); ?></td>
                                                             <td>₹<?= number_format($row['discount'], 2); ?></td>
-                                                             <td>₹<?= number_format($row['discount'] + $row['amount'], 2); ?></td>
+                                                            <td>₹<?= number_format($row['discount'] + $row['amount'], 2); ?></td>
                                                             <td><?= ucfirst($row['status']); ?></td>
                                                             <td>
                                                                  <!-- Edit Button -->
@@ -89,6 +91,25 @@ $totalPages = ceil($totalOrders / $limit);
                                                                  <button class="btn btn-sm btn-danger delete-btn" data-id="<?= $row['order_id']; ?>">
                                                                       <span class="iconify" data-icon="mdi:trash-can-outline"></span>
                                                                  </button>
+                                                                 <?php
+                                                                 $user_id = (int) $row['user_id'];
+
+                                                                 $user_stmt = $conn->prepare("SELECT account_type FROM signup WHERE id = ?");
+                                                                 $user_stmt->bind_param("i", $user_id);
+                                                                 $user_stmt->execute();
+
+                                                                 $user_result = $user_stmt->get_result();
+
+                                                                 if ($user_result->num_rows === 0) {
+                                                                      $account_type = null; // user not found
+                                                                 } else {
+                                                                      $user = $user_result->fetch_assoc();
+                                                                      $account_type = $user['account_type'];
+                                                                 }
+                                                                 ?>
+                                                                 <button class="btn btn-sm btn-primary download-btn" data-order="<?= $row['order_id']; ?>" data-user="<?= $row['user_id']; ?>"
+                                                                      data-account="<?= $account_type; ?>">
+                                                                      <span class="iconify" data-icon="mdi:download"></span>Invoice</button>
                                                             </td>
                                                        </tr>
                                                   <?php } ?>
@@ -204,36 +225,78 @@ $totalPages = ceil($totalOrders / $limit);
           });
      </script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-  $(document).ready(function() {
-    $(".edit-btn").on("click", function(e) {
-      e.preventDefault(); 
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script>
+          $(document).ready(function() {
+               $(".edit-btn").on("click", function(e) {
+                    e.preventDefault();
 
-      var orderId = $(this).data("id");
+                    var orderId = $(this).data("id");
 
-      if (!orderId) {
-        console.error("Order ID not found in data-id attribute.");
-        return;
-      }
+                    if (!orderId) {
+                         console.error("Order ID not found in data-id attribute.");
+                         return;
+                    }
 
-      $("#order-details-content").html('<div class="text-center"><p>Loading...</p></div>');
+                    $("#order-details-content").html('<div class="text-center"><p>Loading...</p></div>');
 
-      $.ajax({
-        url: "order-details.php",
-        method: "POST",
-        data: { id: orderId },
-        success: function(response) {
-          $("#order-details-content").html(response);
-        },
-        error: function(xhr, status, error) {
-          $("#order-details-content").html("<p class='text-danger'>Error loading order details.</p>");
-          console.error("AJAX Error: ", status, error);
-        }
-      });
-    });
-  });
-</script>
+                    $.ajax({
+                         url: "order-details.php",
+                         method: "POST",
+                         data: {
+                              id: orderId
+                         },
+                         success: function(response) {
+                              $("#order-details-content").html(response);
+                         },
+                         error: function(xhr, status, error) {
+                              $("#order-details-content").html("<p class='text-danger'>Error loading order details.</p>");
+                              console.error("AJAX Error: ", status, error);
+                         }
+                    });
+               });
+          });
+     </script>
+     <script>
+          document.addEventListener("DOMContentLoaded", () => {
+               document.querySelectorAll(".download-btn").forEach(btn => {
+                    btn.addEventListener("click", function() {
+
+                         const orderId = this.dataset.order;
+                         const userId = this.dataset.user;
+                         const account = this.dataset.account;
+
+                         if (!orderId || !userId || !account) {
+                              Swal.fire("Error", "Required data missing", "error");
+                              return;
+                         }
+
+                         // Create secure POST form
+                         const form = document.createElement("form");
+                         form.method = "POST";
+                         form.action = "../newpdf/new.php";
+
+                         const fields = {
+                              order_id: orderId,
+                              user_id: userId,
+                              account_type: account
+                         };
+
+                         for (const key in fields) {
+                              const input = document.createElement("input");
+                              input.type = "hidden";
+                              input.name = key;
+                              input.value = fields[key];
+                              form.appendChild(input);
+                         }
+
+                         document.body.appendChild(form);
+                         form.submit();
+                    });
+               });
+          });
+     </script>
+
 
 </body>
 
